@@ -135,7 +135,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 <option value="10:00 AM">10:00 AM</option><option value="10:30 AM">10:30 AM</option><option value="11:00 AM">11:00 AM</option><option value="11:30 AM">11:30 AM</option><option value="12:00 PM">12:00 PM</option><option value="12:30 PM">12:30 PM</option><option value="2:00 PM">2:00 PM</option><option value="2:30 PM">2:30 PM</option><option value="3:00 PM">3:00 PM</option><option value="3:30 PM">3:30 PM</option><option value="4:00 PM">4:00 PM</option><option value="4:30 PM">4:30 PM</option><option value="5:00 PM">5:00 PM</option><option value="5:30 PM">5:30 PM</option><option value="6:00 PM">6:00 PM</option><option value="6:30 PM">6:30 PM</option><option value="7:00 PM">7:00 PM</option></select></div>
 <div style="flex: 1 1 230px; min-width: 0"><label for="f-ch" style="display: block; font-weight: 600; margin-bottom: 6px">How shall we talk?</label>
 <select id="f-ch" data-f="channel" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 12px; font-size: 16px; border: 1px solid #5B7186; border-radius: 6px; background: #FFFFFF; color: #092842">
-<option value="phone">Phone call</option><option value="video">Video call</option></select></div>
+<option value="phone" id="optPhone">Phone call</option><option value="video">Video call</option></select></div>
 <p id="bookErr" role="alert" hidden style="flex: 1 1 100%; margin: 0; color: #8A1C1C; font-weight: 600">That time was just taken. Please choose another.</p>
 <button type="button" data-act="book" style="flex: none; min-height: 48px; padding: 12px 26px; font-size: 16px; font-weight: 700; color: #FFFFFF; background: #074596; border: 0; border-radius: 6px; cursor: pointer">Book this time</button>
 </div></div></div>
@@ -165,7 +165,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 <p style="margin: 0">Tommy Life Insurance. Tommy Khakimov, insurance agent licensed in New York State.</p>
 <p style="margin: 0">This office provides scheduling and client-service support for Temur (Tommy) Khakimov, a licensed insurance agent in New York. Our staff are not licensed to sell insurance and cannot give advice about policies, coverage or prices. Questions about insurance and annuities are answered only by Temur (Tommy) Khakimov.</p>
 <p style="margin: 0">This page is general information and not an offer of insurance. Products and availability depend on your situation and on state rules.</p>
-<p id="privacy" style="margin: 0">Privacy: we keep only the answers you give in the form, use them to reply to you and to prepare your consultation, and do not sell or share them for advertising. To see or delete what you sent, message @tommynylife on Instagram or reply to any email from this office.</p>
+<p id="privacy" style="margin: 0">Privacy: we keep the answers you give in the form and a record of the contact choices you tick (date, time, IP address and browser), use them to reply to you and to prepare your consultation, and do not sell or share them for advertising. To see or delete what you sent, message @tommynylife on Instagram or reply to any email from this office. If you ask us to delete your answers or to stop contacting you, we keep only the record of your choices, so that we can prove and respect them.</p>
 </div>
 </div>
 </footer>
@@ -188,7 +188,7 @@ function send(intent,b){['#phoneErr','#stateErr','#netErr'].forEach(q=>{$(q).hid
  if(intent==='book'&&(!(S.phone||'').trim()||!S.okc)){$('#phoneErr').hidden=false;return}
  b.disabled=true;
  rpc('submit_lead_v2',{p:{name:S.name,email:S.email,phone:S.phone||'',lang:S.lang||'en',line:S.line||'unsure',details:{q1:S.q1||'',q2:S.q2||''},age_band:S.age||'',state:S.state,intent:intent,consent_email:true,consent_call:!!S.okc,consent_sms:!!S.oks,consent_version:CONSENT+'-'+(S.lang==='ru'?'ru':'en'),form_version:FORM,source:src}})
-  .then(j=>{token=j.token;S.result=j.category;render();$('#start').scrollIntoView();if(j.category==='A')return loadSlots()}).catch(()=>{$('#netErr').hidden=false}).finally(()=>{b.disabled=false})}
+  .then(j=>{token=j.token;S.result=j.category;render();$('#start').scrollIntoView();if(j.category==='A'){if(!S.okc){S.channel='video';$('#f-ch').value='video';$('#optPhone').hidden=$('#optPhone').disabled=true}return loadSlots()}}).catch(()=>{$('#netErr').hidden=false}).finally(()=>{b.disabled=false})}
 function drawSlots(){const days=[...new Set(slots.map(x=>dayF.format(new Date(x))))];if(!days.includes(S.day))S.day=days[0];const box=$('#days');box.replaceChildren();
  days.slice(0,10).forEach(d=>{const b=document.createElement('button'),on=d===S.day;b.type='button';b.textContent=d;b.setAttribute('aria-pressed',String(on));
   b.style.cssText='min-height:48px;padding:10px 16px;font-size:15px;font-weight:600;border:1px solid #074596;border-radius:6px;cursor:pointer;background:'+(on?'#074596':'#FFFFFF')+';color:'+(on?'#FFFFFF':'#074596');
@@ -204,8 +204,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  if(PICK[act]){S.line=PICK[act];S.q1=S.q2='';$('#f-line').value=S.line;$$('[data-f=q1],[data-f=q2]').forEach(x=>{x.value=''});render();$('#start').scrollIntoView();return}
  if(act==='book1')send('book',b);if(act==='info')send('info',b);
  if(act==='book'){if(!S.slot)return;b.disabled=true;$('#bookErr').hidden=true;
-  rpc('book_slot_v2',{p_token:token,p_slot:S.slot,p_channel:S.channel||'phone'}).then(()=>{S.booked=dayF.format(new Date(S.slot))+', '+timeF.format(new Date(S.slot))+', by '+(S.channel==='video'?'video call':'phone');render()})
-   .catch(()=>{$('#bookErr').hidden=false;return loadSlots()}).finally(()=>{b.disabled=false})}});
+  rpc('book_slot_v2',{p_token:token,p_slot:S.slot,p_channel:S.okc?(S.channel||'phone'):'video'}).then(()=>{S.booked=dayF.format(new Date(S.slot))+', '+timeF.format(new Date(S.slot))+', by '+(S.channel==='video'?'video call':'phone');render()})
+   .catch(e=>{const c=/call_consent_required/.test(e.message||'');$('#bookErr').textContent=c?'A phone call needs the Calls box ticked. Please choose a video call.':'That time was just taken. Please choose another.';$('#bookErr').hidden=false;if(c){S.channel='video';$('#f-ch').value='video'}return loadSlots()}).finally(()=>{b.disabled=false})}});
 $$('[data-f]').forEach(el=>{if(el.type==='checkbox')el.checked=false;else if(el.dataset.f==='lang')el.value='en';else if(el.dataset.f==='channel')el.value='phone';else if(el.tagName==='INPUT')el.value=''});
 {const ln=new URLSearchParams(location.search).get('line')||'';if(['life','retire','disab','ltc'].includes(ln)){S.line=ln;$('#f-line').value=ln}}
 render();
