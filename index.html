@@ -114,13 +114,17 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 <input id="f-email" type="email" autocomplete="email" data-f="email" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 12px; font-size: 16px; border: 1px solid #5B7186; border-radius: 6px; background: #FFFFFF; color: #092842"></div>
 <div style="flex: 1 1 230px; min-width: 0"><label for="f-phone" style="display: block; font-weight: 600; margin-bottom: 6px">Phone, if you would like a call</label>
 <input id="f-phone" type="tel" autocomplete="tel" data-f="phone" style="width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 12px; font-size: 16px; border: 1px solid #5B7186; border-radius: 6px; background: #FFFFFF; color: #092842"></div>
-<label for="f-ok" style="flex: 1 1 100%; min-width: 0; display: flex; gap: 12px; align-items: flex-start; font-size: 15px"><input id="f-ok" type="checkbox" data-f="ok" style="width: 22px; height: 22px; margin: 2px 0 0; flex: none"><span>I agree that Tommy Life Insurance may email me about my request. I can unsubscribe at any time.</span></label>
-<label for="f-okp" style="flex: 1 1 100%; min-width: 0; display: flex; gap: 12px; align-items: flex-start; font-size: 15px"><input id="f-okp" type="checkbox" data-f="okp" style="width: 22px; height: 22px; margin: 2px 0 0; flex: none"><span>Tommy Life Insurance may also call or text me at the number above about my request. This is optional and not a condition of any purchase. I can reply STOP at any time.</span></label>
-<div class="if" data-if="hasErr" hidden><p role="alert" style="flex: 1 1 100%; margin: 0; color: #8A1C1C; font-weight: 600">Add your name, your email and the first agreement tick, then send again.</p></div>
-<p id="phoneErr" role="alert" hidden style="flex: 1 1 100%; margin: 0; color: #8A1C1C; font-weight: 600">To book a call, add your phone number and tick the second box. Or choose information by email.</p>
+<!-- Consent CONSENT-v2 (GRE-110): verbatim from funnel-compliance §3 rev 3 (GRE-83), EN and RU. Any change to these texts = new version in consent_texts (backend/002_consent_split.sql). -->
+<p style="flex: 1 1 100%; margin: 0; font-size: 15px"><span class="if" data-if="consEn">You're asking to be contacted by <strong>Temur (Tommy) Khakimov</strong>, an insurance agent licensed in New York State, about life insurance, annuities and retirement income, disability insurance or long-term care insurance. Calls and texts are optional and are <strong>not a condition of any purchase</strong>.</span><span class="if" data-if="consRu" hidden>Вы просите, чтобы с вами связался <strong>Temur (Tommy) Khakimov</strong>, страховой агент с лицензией штата Нью-Йорк, по вопросу страхования жизни, аннуитетов и дохода на пенсии, страхования на случай нетрудоспособности или долгосрочного ухода. Звонки и SMS — по желанию и <strong>не являются условием покупки</strong>.</span></p>
+<label for="f-ok" style="flex: 1 1 100%; min-width: 0; display: flex; gap: 12px; align-items: flex-start; font-size: 15px"><input id="f-ok" type="checkbox" data-f="ok" style="width: 22px; height: 22px; margin: 2px 0 0; flex: none"><span><span class="if" data-if="consEn"><strong>Email (required to send this form).</strong> I agree that Temur (Tommy) Khakimov and staff acting on their behalf may email me about my request and send related information. Every email has a one-click unsubscribe link.</span><span class="if" data-if="consRu" hidden><strong>Email (нужно для отправки формы).</strong> Я согласен(на), что Temur (Tommy) Khakimov и сотрудники, действующие от его имени, могут писать мне на email по моему запросу и присылать связанную с ним информацию. В каждом письме есть ссылка «отписаться» в одно нажатие.</span></span></label>
+<label for="f-okc" style="flex: 1 1 100%; min-width: 0; display: flex; gap: 12px; align-items: flex-start; font-size: 15px"><input id="f-okc" type="checkbox" data-f="okc" style="width: 22px; height: 22px; margin: 2px 0 0; flex: none"><span><span class="if" data-if="consEn"><strong>Calls (optional).</strong> I agree that Temur (Tommy) Khakimov and staff acting on their behalf may call me at the number I entered about my request, including calls made with an automated dialing system or an artificial or prerecorded voice. Consent is not required to buy anything. I can withdraw it at any time by saying "stop calling" or by replying to any email from this office.</span><span class="if" data-if="consRu" hidden><strong>Звонки (по желанию).</strong> Я согласен(на), что Temur (Tommy) Khakimov и сотрудники, действующие от его имени, могут звонить мне на указанный номер по моему запросу, в том числе с использованием системы автоматического набора, искусственного или записанного голоса. Согласие не требуется для покупки. Я могу отозвать его в любой момент, сказав «больше не звоните» или ответив на любое письмо офиса.</span></span></label>
+<label for="f-oks" style="flex: 1 1 100%; min-width: 0; display: flex; gap: 12px; align-items: flex-start; font-size: 15px"><input id="f-oks" type="checkbox" data-f="oks" style="width: 22px; height: 22px; margin: 2px 0 0; flex: none"><span><span class="if" data-if="consEn"><strong>Text messages (optional).</strong> I agree that Temur (Tommy) Khakimov and staff acting on their behalf may send texts, including automated texts, to the number I entered about my request and my appointments. Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help.</span><span class="if" data-if="consRu" hidden><strong>SMS (по желанию).</strong> Я согласен(на), что Temur (Tommy) Khakimov и сотрудники, действующие от его имени, могут присылать SMS, в том числе автоматические, на указанный номер по моему запросу и о моих встречах. Согласие не является условием покупки. Частота сообщений разная. Оператор может взимать плату за сообщения и трафик. Ответьте STOP, чтобы отказаться, или HELP для помощи.</span></span></label>
+<div class="if" data-if="hasErr" hidden><p role="alert" style="flex: 1 1 100%; margin: 0; color: #8A1C1C; font-weight: 600">Add your name, your email and tick the email box, then send again.</p></div>
+<p id="phoneErr" role="alert" hidden style="flex: 1 1 100%; margin: 0; color: #8A1C1C; font-weight: 600">To book a call, add your phone number and tick the box for calls. Or choose information by email.</p>
 <p id="stateErr" role="alert" hidden style="flex: 1 1 100%; margin: 0; color: #8A1C1C; font-weight: 600">Choose your state so we know whether we can help.</p>
 <p id="netErr" role="alert" hidden style="flex: 1 1 100%; margin: 0; color: #8A1C1C; font-weight: 600">We could not send your answers. Please try again in a minute.</p>
 <div style="flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 14px"><button type="button" class="btn" data-act="book1">See available times</button><button type="button" class="btn ghost" data-act="info">Send me information first</button></div>
+<p style="flex: 1 1 100%; margin: 0; font-size: 14px; color: #2B4257">Please don't include health information, Social Security numbers or payment details. Sending this form does not apply for or buy anything. <a href="#privacy">Privacy policy</a></p>
 </div>
 </div>
 <div class="if" data-if="isA" hidden><div><h3 style="margin: 0 0 10px; font-family: 'Noto Serif', serif; font-size: 28px">You are ready. Choose a time for your free consultation.</h3><p style="margin: 0 0 18px">Twenty minutes with the agent, Monday to Friday, Eastern time.</p>
@@ -159,8 +163,9 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 <img src="logo-white.svg" alt="Tommy Life Insurance" style="height: 44px; width: auto">
 <div style="flex: 1 1 420px; min-width: 0; max-width: 640px; display: flex; flex-direction: column; gap: 10px">
 <p style="margin: 0">Tommy Life Insurance. Tommy Khakimov, insurance agent licensed in New York State.</p>
+<p style="margin: 0">This office provides scheduling and client-service support for Temur (Tommy) Khakimov, a licensed insurance agent in New York. Our staff are not licensed to sell insurance and cannot give advice about policies, coverage or prices. Questions about insurance and annuities are answered only by Temur (Tommy) Khakimov.</p>
 <p style="margin: 0">This page is general information and not an offer of insurance. Products and availability depend on your situation and on state rules.</p>
-<p id="privacy" style="margin: 0">Privacy: we keep only the answers you give in the form, use them to reply to you and to prepare your consultation, and do not sell or share them for advertising. To see or delete what you sent, message @tommynylife on Instagram.</p>
+<p id="privacy" style="margin: 0">Privacy: we keep only the answers you give in the form, use them to reply to you and to prepare your consultation, and do not sell or share them for advertising. To see or delete what you sent, message @tommynylife on Instagram or reply to any email from this office.</p>
 </div>
 </div>
 </footer>
@@ -168,20 +173,21 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 </div>
 <script>
 const SB='https://csvlgslsxbdqnkcghhna.supabase.co',KEY='sb_publishable_EvaZoV7YjWdGn0NupHahBQ_jp74ICUX';
+const CONSENT='CONSENT-v2',FORM='landing-2026-11-gre110';
 const S={lang:'en',channel:'phone'};let token=null,slots=[];
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const TZ='America/New_York',dayF=new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'short',month:'short',day:'numeric'}),timeF=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'});
 const src=((new URLSearchParams(location.search).get('src')||'').match(/^[a-z]{1,20}$/)||['landing'])[0];
 function rpc(fn,body){return fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(async r=>{const j=await r.json().catch(()=>null);if(!r.ok)throw new Error(j&&j.message||'error');return j})}
-function render(){const r=S.result||'',F={showForm:!r,isLife:S.line==='life',isRet:S.line==='retire',isDis:S.line==='disab',isLtc:S.line==='ltc',hasErr:!!S.err,isA:r==='A'&&!S.booked,isBooked:!!S.booked,isB:r==='B',isC:r==='C',isX:r==='X'};
+function render(){const r=S.result||'',F={showForm:!r,isLife:S.line==='life',isRet:S.line==='retire',isDis:S.line==='disab',isLtc:S.line==='ltc',hasErr:!!S.err,isA:r==='A'&&!S.booked,isBooked:!!S.booked,isB:r==='B',isC:r==='C',isX:r==='X',consEn:S.lang!=='ru',consRu:S.lang==='ru'};
  $$('[data-if]').forEach(e=>{e.hidden=!F[e.dataset.if]});$('#bookedText').textContent=S.booked||''}
 const PICK={pickLife:'life',pickRet:'retire',pickDis:'disab',pickLtc:'ltc'};
 function send(intent,b){['#phoneErr','#stateErr','#netErr'].forEach(q=>{$(q).hidden=true});
  if(!(S.name||'').trim()||!/^\S+@\S+\.\S+$/.test(S.email||'')||!S.ok){S.err=true;render();return}
  if(!S.state){$('#stateErr').hidden=false;return}
- if(intent==='book'&&(!(S.phone||'').trim()||!S.okp)){$('#phoneErr').hidden=false;return}
+ if(intent==='book'&&(!(S.phone||'').trim()||!S.okc)){$('#phoneErr').hidden=false;return}
  b.disabled=true;
- rpc('submit_lead',{p:{name:S.name,email:S.email,phone:S.phone||'',lang:S.lang||'en',line:S.line||'unsure',details:{q1:S.q1||'',q2:S.q2||''},age_band:S.age||'',state:S.state,intent:intent,consent_email:true,consent_phone:!!S.okp,source:src}})
+ rpc('submit_lead_v2',{p:{name:S.name,email:S.email,phone:S.phone||'',lang:S.lang||'en',line:S.line||'unsure',details:{q1:S.q1||'',q2:S.q2||''},age_band:S.age||'',state:S.state,intent:intent,consent_email:true,consent_call:!!S.okc,consent_sms:!!S.oks,consent_version:CONSENT+'-'+(S.lang==='ru'?'ru':'en'),form_version:FORM,source:src}})
   .then(j=>{token=j.token;S.result=j.category;render();$('#start').scrollIntoView();if(j.category==='A')return loadSlots()}).catch(()=>{$('#netErr').hidden=false}).finally(()=>{b.disabled=false})}
 function drawSlots(){const days=[...new Set(slots.map(x=>dayF.format(new Date(x))))];if(!days.includes(S.day))S.day=days[0];const box=$('#days');box.replaceChildren();
  days.slice(0,10).forEach(d=>{const b=document.createElement('button'),on=d===S.day;b.type='button';b.textContent=d;b.setAttribute('aria-pressed',String(on));
@@ -191,13 +197,14 @@ function drawSlots(){const days=[...new Set(slots.map(x=>dayF.format(new Date(x)
  if(!mine.includes(S.slot))S.slot=mine[0]||'';sel.value=S.slot}
 function loadSlots(){return rpc('free_slots',{p_days:14}).then(a=>{slots=(a||[]).map(x=>x.slot);drawSlots()})}
 document.addEventListener('change',e=>{const el=e.target,f=el.dataset&&el.dataset.f;if(!f)return;S[f]=el.type==='checkbox'?el.checked:el.value;S.err=false;
+ if(f==='lang'){S.okc=S.oks=false;$$('#f-okc,#f-oks').forEach(x=>{x.checked=false})}
  if(f==='line'){S.q1=S.q2='';$$('[data-f=q1],[data-f=q2]').forEach(x=>{x.value=''})}render()});
 document.addEventListener('input',e=>{const el=e.target,f=el.dataset&&el.dataset.f;if(f&&el.tagName==='INPUT'&&el.type!=='checkbox')S[f]=el.value});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const act=b.dataset.act;
  if(PICK[act]){S.line=PICK[act];S.q1=S.q2='';$('#f-line').value=S.line;$$('[data-f=q1],[data-f=q2]').forEach(x=>{x.value=''});render();$('#start').scrollIntoView();return}
  if(act==='book1')send('book',b);if(act==='info')send('info',b);
  if(act==='book'){if(!S.slot)return;b.disabled=true;$('#bookErr').hidden=true;
-  rpc('book_slot',{p_token:token,p_slot:S.slot,p_channel:S.channel||'phone'}).then(()=>{S.booked=dayF.format(new Date(S.slot))+', '+timeF.format(new Date(S.slot))+', by '+(S.channel==='video'?'video call':'phone');render()})
+  rpc('book_slot_v2',{p_token:token,p_slot:S.slot,p_channel:S.channel||'phone'}).then(()=>{S.booked=dayF.format(new Date(S.slot))+', '+timeF.format(new Date(S.slot))+', by '+(S.channel==='video'?'video call':'phone');render()})
    .catch(()=>{$('#bookErr').hidden=false;return loadSlots()}).finally(()=>{b.disabled=false})}});
 $$('[data-f]').forEach(el=>{if(el.type==='checkbox')el.checked=false;else if(el.dataset.f==='lang')el.value='en';else if(el.dataset.f==='channel')el.value='phone';else if(el.tagName==='INPUT')el.value=''});
 {const ln=new URLSearchParams(location.search).get('line')||'';if(['life','retire','disab','ltc'].includes(ln)){S.line=ln;$('#f-line').value=ln}}
