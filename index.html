@@ -217,6 +217,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   rpc('book_slot',{p_token:token,p_slot:S.slot,p_channel:S.channel||'phone'}).then(()=>{S.booked=dayF.format(new Date(S.slot))+', '+timeF.format(new Date(S.slot))+', by '+(S.channel==='video'?'video call':'phone');render()})
    .catch(()=>{$('#bookErr').hidden=false;return loadSlots()}).finally(()=>{b.disabled=false})}});
 $$('[data-f]').forEach(el=>{if(el.type==='checkbox')el.checked=false;else if(el.dataset.f==='lang')el.value='en';else if(el.dataset.f==='channel')el.value='phone';else if(el.tagName==='INPUT')el.value=''});
+{const ln=new URLSearchParams(location.search).get('line')||'';if(['life','retire','disab','ltc'].includes(ln)){S.line=ln;$('#f-line').value=ln}}
 render();
 </script>
 </body>
