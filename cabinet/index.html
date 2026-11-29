@@ -1,180 +1,272 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Кабинет">
-<meta name="theme-color" content="#10283f">
-<title>Кабинет агента · Tommy Life Insurance</title>
+<meta name="apple-mobile-web-app-title" content="Agent Deck">
+<meta name="theme-color" content="#04060d">
+<title>Agent Deck · Tommy Life Insurance</title>
 <link rel="icon" href="../symbol.svg">
 <link rel="apple-touch-icon" href="../symbol.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&family=Open+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;600;700;800&display=swap">
 <style>
-:root{--ink:#10283f;--ink2:#41566b;--paper:#f4f6f8;--card:#fff;--line:#d9e0e7;--gold:#a8771c;--go:#12704a;--stop:#a3261d;--warn:#8a5a00;--r:14px}
-*{box-sizing:border-box}html,body{margin:0}
-body{font:16px/1.5 'Open Sans',system-ui,sans-serif;color:var(--ink);background:var(--paper);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-h1,h2,h3{font-family:'Noto Serif',serif;line-height:1.2;margin:0}
-h1{font-size:19px}h2{font-size:24px;margin:22px 0 10px}h3{font-size:17px;margin:20px 0 8px}
-p{margin:6px 0}small,.mut{color:var(--ink2);font-size:13.5px}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{--bg:#04060d;--ink:#f2f6ff;--mut:#a6b6d8;--line:rgba(150,180,255,.2);--glass:rgba(22,28,70,.5);--c1:#5ef2ff;--c2:#9b7bff;--c3:#ff5fd2;--gold:#ffd27a;--ok:#4dffb5;--no:#ff7090;--wait:#ffd166;--r:22px;
+ --holo:conic-gradient(from var(--a),#5ef2ff,#9b7bff,#ff5fd2,#ffd27a,#4dffb5,#5ef2ff)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{font:16px/1.5 Manrope,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-8%;z-index:-2;background:
+ radial-gradient(38% 34% at 16% 12%,rgba(94,242,255,.58),transparent 72%),radial-gradient(40% 36% at 88% 8%,rgba(155,123,255,.66),transparent 72%),
+ radial-gradient(46% 40% at 78% 92%,rgba(255,95,210,.52),transparent 72%),radial-gradient(40% 36% at 8% 88%,rgba(255,210,122,.4),transparent 72%),radial-gradient(60% 50% at 50% 50%,rgba(60,50,170,.35),transparent 75%),#060819;animation:drift 26s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.6;background-image:radial-gradient(1.2px 1.2px at 12% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 68% 14%,#cfe8ff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 84% 62%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 34% 78%,#ffe7c2 50%,transparent 51%),radial-gradient(1px 1px at 52% 44%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 6% 58%,#d9ccff 50%,transparent 51%);background-size:420px 420px,360px 360px,520px 520px,300px 300px,460px 460px,380px 380px}
+@keyframes drift{to{transform:translate3d(3%,-2%,0) scale(1.08) rotate(4deg)}}
+@keyframes spin{to{--a:360deg}}@keyframes pulse{50%{opacity:.45}}@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+h1,h2,h3,.disp{font-family:Unbounded,Manrope,sans-serif;line-height:1.15;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(22px,3.4vw,30px);font-weight:700}h3{font-size:15px;font-weight:700;margin:22px 0 10px}
+p{margin:6px 0}.mut,small{color:var(--mut);font-size:13.5px}
 button,select,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:11px 14px;min-height:44px;font-weight:600}
-button.pri{background:var(--ink);border-color:var(--ink);color:#fff}
-button.go{background:var(--go);border-color:var(--go);color:#fff}
-button.stop{border-color:var(--stop);color:var(--stop)}
-button:disabled{opacity:.55;cursor:default}
-a.call,button.call{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--go);color:#fff;text-decoration:none;border-radius:12px;padding:14px 18px;font-weight:700;min-height:52px;border:0}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-select,input,textarea{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;min-height:44px;max-width:100%}
-textarea{width:100%;min-height:92px;resize:vertical}
-header{background:var(--ink);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
-header img{width:34px;height:34px;background:#fff;border-radius:9px;padding:4px}
-header div{flex:1;min-width:0}header small{color:#c9d5e0}
-header button{background:transparent;border-color:#5b7289;color:#fff;padding:8px 12px}
-main{max-width:860px;margin:0 auto;padding:6px 16px 24px}
-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:6}
-nav button{flex:1;border:0;background:none;border-radius:10px;padding:8px 2px;font-size:13px;color:var(--ink2)}
-nav button[aria-current=page]{background:#e8eef4;color:var(--ink)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:10px 0}
-.next{border:0;background:var(--ink);color:#fff}.next small,.next .mut{color:#c9d5e0}
-.next .when{font:700 34px/1.1 'Noto Serif',serif;margin:6px 0 2px}
-.next .who{font-size:19px;font-weight:700;margin-top:10px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn{cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:14px;padding:11px 16px;min-height:46px;font-weight:700;backdrop-filter:blur(10px);transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{background:rgba(255,255,255,.12);transform:translateY(-1px)}.btn:disabled{opacity:.5;cursor:default;transform:none}
+.btn.pri{border:0;color:#160a22;background:linear-gradient(100deg,#ffd27a,#ff8bd0 55%,#9b7bff);box-shadow:0 8px 28px rgba(255,139,208,.35)}
+.btn.go,a.call{border:0;color:#03140e;background:linear-gradient(100deg,#4dffb5,#5ef2ff);box-shadow:0 8px 28px rgba(77,255,181,.35)}
+.btn.stop{border-color:rgba(255,112,144,.6);color:#ffb3c2}
+a.call{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border-radius:14px;padding:13px 18px;font-weight:800;min-height:50px}
+a{color:var(--c1)}
+select,input,textarea{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(6,10,26,.7);min-height:46px;max-width:100%}
+select option{background:#0b1026;color:#f2f6ff}textarea{width:100%;min-height:96px;resize:vertical}
+.holo{position:relative;border-radius:var(--r);background:var(--glass);backdrop-filter:blur(18px) saturate(140%);box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+.holo::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.3px;background:var(--holo);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.8;animation:spin 9s linear infinite}
+.pad{padding:18px}
+/* shell */
+#app{display:grid;grid-template-columns:236px 1fr;min-height:100dvh}
+aside{position:sticky;top:0;height:100dvh;padding:20px 14px;display:flex;flex-direction:column;gap:6px;border-right:1px solid var(--line);background:rgba(6,9,22,.55);backdrop-filter:blur(20px)}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 18px}.brand img{width:40px;height:40px;background:#fff;border-radius:12px;padding:5px;box-shadow:0 0 0 2px rgba(94,242,255,.5),0 0 24px rgba(155,123,255,.6)}
+.brand b{font:800 13px Unbounded,sans-serif;display:block;background:linear-gradient(90deg,#fff,#ffd27a);-webkit-background-clip:text;background-clip:text;color:transparent}.brand small{font-size:11px}
+.nav{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;border-radius:14px;padding:12px 12px;cursor:pointer;color:var(--mut);font-weight:700;min-height:48px}
+.nav svg{width:22px;height:22px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover{color:#fff;background:rgba(255,255,255,.06)}
+.nav[aria-current=page]{color:#fff;background:linear-gradient(100deg,rgba(94,242,255,.22),rgba(155,123,255,.26),rgba(255,95,210,.2));box-shadow:inset 0 0 0 1px rgba(160,190,255,.35),0 0 26px rgba(120,120,255,.25)}
+.nav i{margin-left:auto;font:800 11px Manrope;font-style:normal;background:var(--c3);color:#1b0420;border-radius:999px;padding:2px 8px}
+aside .foot{margin-top:auto;font-size:12px;color:var(--mut);padding:8px}
+.top{display:flex;align-items:center;gap:12px;padding:18px 26px 6px;flex-wrap:wrap}.top .hi{flex:1;min-width:200px}.top .hi small{display:block}
+.clock{font:700 13px Unbounded,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);white-space:nowrap}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}.lang button{border:0;background:none;padding:9px 13px;cursor:pointer;font-weight:800;font-size:13px;color:var(--mut);min-height:40px}.lang button[aria-pressed=true]{background:linear-gradient(100deg,#5ef2ff,#9b7bff);color:#06091a}
+main{padding:10px 26px 60px;max-width:1180px;width:100%;animation:rise .35s ease-out}
+.subs{display:flex;gap:8px;margin:14px 0 16px;overflow-x:auto;padding-bottom:4px}.subs button{flex:0 0 auto;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;cursor:pointer;color:var(--mut);min-height:42px}
+.subs button[aria-selected=true]{color:#06091a;background:linear-gradient(100deg,#ffd27a,#ff8bd0);border-color:transparent}
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1.25fr 1fr}
+.kpi{padding:16px 18px}.kpi b{display:block;font:800 clamp(26px,3.6vw,38px)/1 Unbounded,sans-serif;background:linear-gradient(100deg,#fff,#5ef2ff 60%,#9b7bff);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}.kpi small{font-size:12.5px}
+.hero{padding:24px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(255,95,210,.35),transparent 65%);pointer-events:none}
+.ring{position:relative;width:148px;height:148px}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:9}.ring .tr{stroke:rgba(255,255,255,.1)}.ring .pr{stroke:url(#rg);stroke-linecap:round;filter:drop-shadow(0 0 8px rgba(94,242,255,.9))}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ring div b{font:800 30px/1 Unbounded,sans-serif}.ring div small{font-size:11px;margin-top:4px}
+.hero .who{font:700 clamp(19px,2.6vw,26px)/1.2 Unbounded,sans-serif;margin:6px 0 8px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.pill{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;background:#e8eef4;color:var(--ink)}
-.pill.ok{background:#dff3e8;color:var(--go)}.pill.no{background:#fbe4e1;color:var(--stop)}.pill.wait{background:#fdf0d5;color:var(--warn)}
-.next .pill{background:rgba(255,255,255,.16);color:#fff}.next .pill.ok{background:#bfe8d2;color:#0b4a31}.next .pill.no{background:#f7c9c4;color:#7d1a13}
-.bk{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;font-weight:400}
-.bk b{display:block}.bk .t{font:700 18px 'Noto Serif',serif;min-width:58px}.bk .x{flex:1;min-width:0}
-.day{font-weight:700;margin:16px 0 4px;text-transform:none}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stats div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}.stats b{font:700 24px 'Noto Serif',serif;display:block}
-pre{white-space:pre-wrap;word-break:break-word;background:#f0f3f6;border-radius:10px;padding:12px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;margin:8px 0}
-dialog{border:0;border-radius:18px;padding:0;width:min(720px,100vw - 16px);max-height:calc(100dvh - 24px);color:var(--ink)}
-dialog::backdrop{background:rgba(16,40,63,.55)}
-dialog .in{padding:18px 18px 22px}dialog .top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
-.warnbox{background:#fdf0d5;color:#5c3b00;border-radius:10px;padding:10px 12px;font-size:14px;margin:8px 0}
-.stopbox{background:#fbe4e1;color:#7d1a13;border-radius:10px;padding:10px 12px;font-size:14px;margin:8px 0;font-weight:600}
-.wd{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.wd>b{width:36px;padding-top:10px}.wd .iv{flex:1;display:flex;flex-direction:column;gap:8px}
-.iv .row select{min-width:96px}.lnk{background:none;border:0;padding:6px 4px;min-height:36px;text-decoration:underline;color:var(--ink2);font-weight:600}
-#lock{max-width:420px;margin:12vh auto 0;padding:0 20px;text-align:center}#lock img{width:64px;height:64px}#lock input{width:100%;text-align:center;font-size:20px;letter-spacing:2px;margin:16px 0 10px;text-transform:uppercase}
-#lock button{width:100%}#msg{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:20;max-width:92vw}
-#msg[hidden],[hidden]{display:none!important}
-ul.rules{padding-left:20px}ul.rules li{margin:8px 0}
-@media (min-width:760px){nav{position:static;max-width:860px;margin:0 auto;border:0;background:none;padding:12px 16px 0}body{padding-bottom:24px}nav button{font-size:15px}#msg{bottom:24px}}
-@media (prefers-reduced-motion:no-preference){dialog[open]{animation:pop .18s ease-out}@keyframes pop{from{transform:translateY(10px);opacity:0}}}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;border-radius:999px;padding:4px 11px;background:rgba(255,255,255,.1);color:#fff;white-space:nowrap}
+.pill.ok{background:rgba(77,255,181,.18);color:var(--ok);box-shadow:inset 0 0 0 1px rgba(77,255,181,.45)}.pill.no{background:rgba(255,112,144,.16);color:#ffb3c2;box-shadow:inset 0 0 0 1px rgba(255,112,144,.45)}.pill.wait{background:rgba(255,209,102,.16);color:var(--wait);box-shadow:inset 0 0 0 1px rgba(255,209,102,.45)}
+.pill.live::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 1.6s infinite}
+.bk{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:16px;padding:13px 15px;margin:8px 0;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
+button.bk:hover{transform:translateX(3px);background:rgba(255,255,255,.09);border-color:rgba(94,242,255,.55)}div.bk{cursor:default}
+.bk .t{font:800 17px Unbounded,sans-serif;min-width:64px;color:var(--c1)}.bk .x{flex:1;min-width:0}.bk b{display:block;overflow:hidden;text-overflow:ellipsis}
+.day{font:700 12px Unbounded,sans-serif;color:var(--gold);margin:18px 0 4px;letter-spacing:.04em}
+.empty{padding:26px;text-align:center}.empty b{font:700 17px Unbounded,sans-serif;display:block;margin-bottom:6px}
+pre{white-space:pre-wrap;word-break:break-word;background:rgba(2,6,20,.75);border:1px solid var(--line);border-radius:14px;padding:14px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#cfe9ff;margin:8px 0}
+.warnbox{background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.4);color:#ffe2a6;border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0}
+.stopbox{background:rgba(255,112,144,.12);border:1px solid rgba(255,112,144,.45);color:#ffc2cf;border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0;font-weight:700}
+.wd{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.wd>b{width:40px;padding-top:11px;font-family:Unbounded,sans-serif;font-size:13px}.wd .iv{flex:1;display:flex;flex-direction:column;gap:8px}
+.lnk{background:none;border:0;padding:6px 4px;min-height:38px;text-decoration:underline;color:var(--mut);font-weight:700;cursor:pointer}
+.slotday{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.slotday .bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;max-width:320px}.slotday .bar i{display:block;height:100%;background:linear-gradient(90deg,#5ef2ff,#9b7bff,#ff5fd2)}
+ul.rules{list-style:none;padding:0;margin:0;display:grid;gap:12px}ul.rules li{padding:14px 16px 14px 52px;position:relative;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.04)}
+ul.rules li::before{content:attr(data-n);position:absolute;left:14px;top:14px;width:28px;height:28px;border-radius:50%;display:grid;place-content:center;font:800 12px Unbounded,sans-serif;color:#06091a;background:linear-gradient(120deg,#5ef2ff,#ffd27a)}
+/* drawer */
+dialog{border:0;padding:0;color:var(--ink);background:transparent;width:min(620px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:0 0 0 auto}
+dialog::backdrop{background:rgba(2,4,12,.72);backdrop-filter:blur(6px)}
+dialog .in{height:100%;overflow:auto;padding:22px 22px 30px;border-radius:26px 0 0 26px;background:linear-gradient(180deg,rgba(18,24,52,.96),rgba(8,10,26,.98));border-left:1px solid rgba(160,190,255,.35);box-shadow:-30px 0 80px rgba(120,90,255,.25)}
+dialog .head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+dialog[open]{animation:slide .25s ease-out}@keyframes slide{from{transform:translateX(40px);opacity:0}}
+/* lock */
+#lock{min-height:100dvh;display:grid;place-items:center;padding:24px}#lock .card{width:min(460px,100%);padding:30px 26px;text-align:center}#lock img{width:74px;height:74px;background:#fff;border-radius:22px;padding:9px;box-shadow:0 0 0 2px rgba(94,242,255,.6),0 0 50px rgba(155,123,255,.7)}
+#lock h2{margin:18px 0 8px;background:linear-gradient(90deg,#fff,#5ef2ff,#ff8bd0);-webkit-background-clip:text;background-clip:text;color:transparent}
+#lock input{width:100%;text-align:center;font-size:18px;letter-spacing:2px;margin:18px 0 12px;text-transform:uppercase}#lock .btn{width:100%}
+#msg{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;z-index:30;max-width:92vw;color:#06091a;background:linear-gradient(100deg,#5ef2ff,#ffd27a);box-shadow:0 10px 40px rgba(94,242,255,.4)}
+[hidden]{display:none!important}
+@media (max-width:860px){#app{grid-template-columns:1fr}aside{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);z-index:20;background:rgba(6,9,22,.86)}
+ .brand,aside .foot{display:none}.nav{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;text-align:center;justify-content:center}.nav i{position:absolute;margin:0;transform:translate(16px,-12px)}
+ .top{padding:calc(14px + env(safe-area-inset-top)) 16px 4px}main{padding:8px 16px calc(110px + env(safe-area-inset-bottom))}.g4{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}
+ .hero{grid-template-columns:1fr;text-align:left}.ring{width:120px;height:120px}dialog{width:100vw;margin:0}dialog .in{border-radius:0;border-left:0;padding:18px 16px 30px}}
+@media (min-width:861px){#msg{bottom:28px}}
+@media (prefers-reduced-motion:reduce){body::before,.holo::before,.pill.live::before,main,dialog[open]{animation:none}.btn,.bk{transition:none}}
+#app>div{min-width:0}.bk{flex-wrap:wrap}.bk .pill{white-space:normal}
+.hero{background:linear-gradient(120deg,rgba(94,242,255,.22),rgba(155,123,255,.3) 45%,rgba(255,95,210,.26)),var(--glass)}
+.ring div b{font-size:21px}
+.kpi{overflow:hidden}.kpi::after{content:"";position:absolute;left:-30px;bottom:-56px;width:170px;height:120px;border-radius:50%;filter:blur(30px);opacity:.8;pointer-events:none;background:var(--k,#5ef2ff)}
+.g4>.kpi:nth-child(1){--k:#5ef2ff}.g4>.kpi:nth-child(2){--k:#9b7bff}.g4>.kpi:nth-child(3){--k:#ff5fd2}.g4>.kpi:nth-child(4){--k:#ffd27a}
+.kpi b{background:linear-gradient(100deg,#fff,var(--k,#5ef2ff));-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;z-index:1}.kpi small{position:relative;z-index:1;color:#e3ebff}
+h2#hi{background:linear-gradient(90deg,#fff 25%,#5ef2ff 60%,#ff8bd0);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+main>h2{background:linear-gradient(90deg,#ffd27a,#ff8bd0 50%,#9b7bff);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.bk .t{text-shadow:0 0 14px rgba(94,242,255,.7)}
+@media (min-width:861px){aside{background:linear-gradient(180deg,rgba(60,44,150,.5),rgba(10,12,36,.62))}}
 </style>
 </head>
 <body>
-<div id="lock" hidden>
- <img src="../symbol.svg" alt="">
- <h2>Кабинет агента</h2>
- <p class="mut">Tommy Life Insurance. Откройте ссылку-приглашение от владельца офиса или введите код доступа. На этом устройстве вход запомнится.</p>
- <form id="lf"><label for="code" class="mut">Код доступа</label><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" required>
- <button class="pri" type="submit">Войти</button></form>
- <p id="lerr" class="stopbox" hidden></p>
-</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ef2ff"/><stop offset=".5" stop-color="#9b7bff"/><stop offset="1" stop-color="#ff5fd2"/></linearGradient></defs></svg>
+<div id="lock" hidden><div class="holo card"><img src="../symbol.svg" alt=""><h2 id="lk_t"></h2><p class="mut" id="lk_p"></p>
+ <form id="lf"><label for="code" class="mut" id="lk_l"></label><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" required><button class="btn pri" type="submit" id="lk_b"></button></form>
+ <p id="lerr" class="stopbox" hidden></p><div class="lang" style="margin-top:14px"><button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button></div></div></div>
 <div id="app" hidden>
- <header><img src="../symbol.svg" alt=""><div><h1>Кабинет агента</h1><small id="sub">Tommy Life Insurance</small></div><button id="rf" type="button">Обновить</button></header>
- <nav aria-label="Разделы"><button data-t="today" type="button">Сегодня</button><button data-t="list" type="button">Записи</button><button data-t="leads" type="button">Заявки</button><button data-t="hours" type="button">График</button><button data-t="rules" type="button">Памятка</button></nav>
- <main id="main"></main>
+ <aside aria-label="Sections"><div class="brand"><img src="../symbol.svg" alt=""><div><b>AGENT DECK</b><small>Tommy Life Insurance</small></div></div><div id="nav" style="display:contents"></div><div class="foot" id="foot"></div></aside>
+ <div><div class="top"><div class="hi"><h2 id="hi"></h2><small id="sub"></small></div><span class="clock" id="clock"></span><div class="lang"><button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button></div><button class="btn" id="rf" type="button"></button></div><main id="main"></main></div>
 </div>
 <dialog id="dlg"><div class="in" id="din"></div></dialog>
 <p id="msg" role="status" hidden></p>
 <script>
 'use strict';
-const SB='https://csvlgslsxbdqnkcghhna.supabase.co/rest/v1/rpc/cabinet_do',PK='sb_publishable_EvaZoV7YjWdGn0NupHahBQ_jp74ICUX',TZ='America/New_York',LS='tli_cab_key';
+const SB='https://csvlgslsxbdqnkcghhna.supabase.co/rest/v1/rpc/',PK='sb_publishable_EvaZoV7YjWdGn0NupHahBQ_jp74ICUX',TZ='America/New_York',LS='tli_cab_key',LL='tli_cab_lang',HD={apikey:PK,Authorization:'Bearer '+PK,'Content-Type':'application/json'};
 const $=s=>document.querySelector(s);
 function h(tag,attrs,...kids){const e=document.createElement(tag);for(const k in attrs||{}){const v=attrs[k];if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k.startsWith('on'))e[k]=v;else if(k in e&&k!=='list')e[k]=v;else e.setAttribute(k,v)}kids.flat().forEach(c=>{if(c!=null&&c!==false)e.append(c)});return e}
-let key='';try{key=localStorage.getItem(LS)||''}catch(e){}
-let D=null,tab=new URLSearchParams(location.search).get('tab')||'today',draftHours=null,busy=false;
-const ERR={bad_key:'Код не подошёл. Проверьте и введите ещё раз.',locked:'Слишком много неверных попыток. Подождите 15 минут.',slot_taken:'Это время уже занято другой записью.',slot_unavailable:'Это время недоступно: вне графика или закрыто.',bad_value:'Проверьте время и даты: конец должен быть позже начала.',bad_hours:'График не сохранён: проверьте интервалы.',unknown_booking:'Запись не найдена. Обновите страницу.',not_booked:'Перенести можно только активную запись.',network:'Нет связи с сервером. Проверьте интернет и нажмите «Обновить».'};
-function say(t){const m=$('#msg');m.textContent=t;m.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>m.hidden=true,4200)}
-async function api(action,p){let j;try{const r=await fetch(SB,{method:'POST',headers:{apikey:PK,Authorization:'Bearer '+PK,'Content-Type':'application/json'},body:JSON.stringify({p_key:key,p_action:action||'load',p:p||{}})});j=await r.json()}catch(e){throw new Error('network')}
- if(!j||j.error||!j.ok)throw new Error(j&&j.error||'network');D=j;return j}
-async function act(action,p,okText){if(busy)return false;busy=true;try{await api(action,p);if(okText)say(okText);render();return true}catch(e){if(e.message==='bad_key'||e.message==='locked'){lock(ERR[e.message])}else say(ERR[e.message]||'Не получилось: '+e.message);return false}finally{busy=false}}
+const store={get(k){try{return localStorage.getItem(k)||''}catch(e){return''}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let key=store.get(LS),lang=store.get(LL)||((navigator.language||'en').toLowerCase().startsWith('ru')?'ru':'en');
+const I={en:{
+ lk_t:'Agent Deck',lk_p:'Tommy Life Insurance. Open your invite link from the office owner or enter your access code. This device will stay signed in.',lk_l:'Access code',lk_b:'Enter',
+ n_home:'Command',n_meet:'Meetings',n_leads:'Leads',n_sched:'Schedule',n_play:'Playbook',foot:'Private workspace. Tommy Life Insurance only.',refresh:'Refresh',upd:'synced at',ny:'New York',
+ morning:'Good morning',day:'Good afternoon',evening:'Good evening',hi_sub:'Your meetings, leads and schedule in one place',
+ next:'Next meeting',in:'in',now:'now',min:'min',hr:'h',dd:'d',nyt:'New York time',video:'Video',phone:'Call',callbtn:'Call',brief:'Open brief',
+ nocall:'Do not call',nocall_t:'Calling is not allowed for this person. Use email.',video_t:'Video meeting: send the link by email to',
+ none_t:'No meetings yet',none_p:'When someone books a consultation on the site, it appears here with the brief and contacts.',
+ k_up:'meetings ahead',k_free:'free slots, 7 days',k_week:'leads, 7 days',k_a:'ready to meet',today:'Today',more_today:'Also today',pipeline:'Pipeline',all_leads:'All leads',
+ s_up:'Upcoming',s_today:'Today',s_closed:'Closed',no_up:'No active meetings.',no_today:'Nothing scheduled for today.',no_closed:'No closed meetings in the last 30 days.',
+ l_all:'All',l_ready:'Ready',l_nurt:'Nurturing',l_other:'Other',leads_p:'Everyone who filled in the form on the site. The office nurtures them by email until they book. You call only people who booked and agreed to calls.',no_leads:'No leads here yet.',loading:'Loading…',
+ ls_unsub:'Unsubscribed',ls_done:'Consultation done',ls_booked:'Booked',ls_ready:'Ready, waiting to book',ls_x:'Other state',ls_nurt:'Office is nurturing',
+ h_hours:'Weekly hours',h_off:'Time off',h_free:'Free slots',hours_p:'New York time, 30-minute slots. The site shows only free time from this schedule. Meetings already booked are not cancelled when you change it.',
+ dayoff:'Day off',to:'to',remove:'remove',addtime:'+ add hours',save_hours:'Save schedule',undo:'Discard changes',saved_hours:'Schedule saved',
+ off_t:'Close time: vacation, doctor, errands',note_ph:'Note for yourself (optional)',close_btn:'Close this time',closed_ok:'Time closed',closed_list:'Closed time',open_btn:'Reopen',opened_ok:'Time is open again',no_off:'Nothing is closed.',free_p:'Free slots people can book over the next 14 days.',slots:'slots',
+ play_t:'Before every call',r1:'Call only people marked “Calls OK”. If the card says “Do not call”, use video or email.',r2:'If someone says “stop calling” or texts STOP, press “Asked not to call” in the meeting card. The opt-out is honored the same day.',r3:'Never put health details, SSN, document numbers or payment data in notes. Those go only into the carrier application.',r4:'Do not promise returns and do not call life insurance an investment. Terms, prices and payouts are explained only by you as the licensed agent.',r5:'The office does not advise on policies: AI staff prepare the booking, brief and reminders. The conversation and the decision are yours.',r6:'After the call, record the outcome: applied, follow-up with a date, or not a fit. That tells the office what to do next.',
+ signout:'Sign out and forget this device',
+ st_booked:'Scheduled',st_done:'Completed',st_no_show:'No-show',st_cancelled:'Cancelled',
+ p_nophone:'No phone',p_unsub:'Consent withdrawn: no calls or texts',p_v1:'Old consent: email only',p_ok:'Calls OK',p_sms:'Texts only, do not call',p_none:'No consent for calls or texts',sms_ok:'Texts OK',
+ d_brief:'Brief',d_contact:'Contact',d_out:'Outcome',d_move:'Reschedule',close:'Close',copy:'Copy brief',copied:'Brief copied',copy_fail:'Copy it manually',
+ hist:'Recorded so far',done_btn:'Meeting happened',noshow_btn:'No-show',cancel_btn:'Cancel meeting',cancel_c:'cancel meeting',back_btn:'Return to active',again:'Press again: ',
+ ok_done:'Marked as completed',ok_noshow:'Marked as no-show',ok_cancel:'Meeting cancelled, the slot is free',ok_back:'Meeting restored',
+ res:'Result: not selected',o_applied:'Applied',o_follow_up:'Follow up',o_not_fit:'Not a fit',note_warn:'Notes: only agreements and the next step. No health details, SSN, documents or payment data.',note_ph2:'Example: call back Tuesday after 6 pm; discussed term and coverage in general',save_out:'Save outcome',need_out:'Choose a result or write a note',saved_out:'Outcome saved',
+ move_p:'Agree on the new time with the person first, then pick it here.',pick:'Choose a new time',move_btn:'Reschedule',moved:'Meeting moved',
+ rev_t:'The person withdrew consent',rev_calls:'Asked not to call',rev_sms:'Asked not to text',rev_all:'Asked for no contact at all',rev_ok:'Opt-out recorded',consent:'Consent',given:'given',
+ e_bad_key:'That code did not work. Check it and try again.',e_locked:'Too many wrong attempts. Wait 15 minutes.',e_slot_taken:'That time is already taken by another meeting.',e_slot_unavailable:'That time is unavailable: outside the schedule or closed.',e_bad_value:'Check times and dates: the end must be after the start.',e_bad_hours:'Schedule not saved: check the intervals.',e_unknown_booking:'Meeting not found. Refresh the page.',e_not_booked:'Only an active meeting can be moved.',e_network:'No connection to the server. Check the internet and press Refresh.',e_invite:'This link was already used or has expired. Ask the office owner for a new one.',e_fail:'Could not do that: ',
+ wd:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],lines:{life:'Life insurance',retire:'Retirement income',disab:'Disability',ltc:'Long-term care',unsure:'Not decided'}},
+ru:{
+ lk_t:'Кабинет агента',lk_p:'Tommy Life Insurance. Откройте ссылку-приглашение от владельца офиса или введите код доступа. На этом устройстве вход запомнится.',lk_l:'Код доступа',lk_b:'Войти',
+ n_home:'Центр',n_meet:'Встречи',n_leads:'Заявки',n_sched:'График',n_play:'Памятка',foot:'Личное рабочее место. Только Tommy Life Insurance.',refresh:'Обновить',upd:'обновлено в',ny:'Нью-Йорк',
+ morning:'Доброе утро',day:'Добрый день',evening:'Добрый вечер',hi_sub:'Встречи, заявки и график в одном месте',
+ next:'Ближайшая встреча',in:'через',now:'сейчас',min:'мин',hr:'ч',dd:'дн',nyt:'по Нью-Йорку',video:'Видео',phone:'Звонок',callbtn:'Позвонить',brief:'Открыть бриф',
+ nocall:'Не звонить',nocall_t:'Этому человеку звонить нельзя. Свяжитесь по email.',video_t:'Видеовстреча: ссылку отправьте письмом на',
+ none_t:'Встреч пока нет',none_p:'Когда человек запишется на консультацию на сайте, встреча появится здесь с брифом и контактами.',
+ k_up:'встреч впереди',k_free:'свободных слотов, 7 дней',k_week:'заявок за 7 дней',k_a:'готовы к встрече',today:'Сегодня',more_today:'Ещё сегодня',pipeline:'Воронка',all_leads:'Все заявки',
+ s_up:'Предстоящие',s_today:'Сегодня',s_closed:'Закрытые',no_up:'Активных встреч нет.',no_today:'На сегодня ничего не назначено.',no_closed:'За 30 дней закрытых встреч нет.',
+ l_all:'Все',l_ready:'Готовы',l_nurt:'Прогрев',l_other:'Другие',leads_p:'Все, кто заполнил форму на сайте. Офис ведёт их письмами до записи. Звоните вы только тем, кто записался и дал согласие на звонки.',no_leads:'Здесь пока нет заявок.',loading:'Загружаю…',
+ ls_unsub:'Отписался',ls_done:'Консультация прошла',ls_booked:'Записан',ls_ready:'Готов, ждём запись',ls_x:'Другой штат',ls_nurt:'Офис ведёт письмами',
+ h_hours:'Часы приёма',h_off:'Закрыть время',h_free:'Свободные слоты',hours_p:'Время по Нью-Йорку, слоты по 30 минут. Сайт показывает только свободное время из этого графика. Уже назначенные встречи при изменении не отменяются.',
+ dayoff:'Выходной',to:'до',remove:'убрать',addtime:'+ добавить время',save_hours:'Сохранить график',undo:'Отменить правки',saved_hours:'График сохранён',
+ off_t:'Закрыть время: отпуск, врач, дела',note_ph:'Заметка для себя (необязательно)',close_btn:'Закрыть это время',closed_ok:'Время закрыто',closed_list:'Закрытое время',open_btn:'Открыть',opened_ok:'Время снова открыто',no_off:'Ничего не закрыто.',free_p:'Свободные слоты, на которые люди могут записаться в ближайшие 14 дней.',slots:'слотов',
+ play_t:'Перед каждым звонком',r1:'Звоните только тем, у кого в карточке «Звонить можно». Если стоит «Не звонить» — только видео или email.',r2:'Человек сказал «больше не звоните» или написал STOP — в карточке встречи нажмите «Просил не звонить». Отзыв исполняется в тот же день.',r3:'В заметки не записывайте сведения о здоровье, SSN, номера документов и платёжные данные. Это уходит только в анкету страховщика.',r4:'Не обещайте доходность и не называйте страхование жизни инвестицией. Условия, цены и выплаты объясняете только вы как лицензированный агент.',r5:'Офис не консультирует по полисам: ИИ-сотрудники готовят запись, бриф и напоминания. Разговор и решение — за вами.',r6:'После разговора отметьте итог: подал заявку, перезвонить с датой или не подходит. Так офис знает, что делать дальше.',
+ signout:'Выйти и забыть это устройство',
+ st_booked:'Назначена',st_done:'Состоялась',st_no_show:'Не вышел на связь',st_cancelled:'Отменена',
+ p_nophone:'Телефона нет',p_unsub:'Согласие отозвано: не звонить и не писать',p_v1:'Старое согласие: только email',p_ok:'Звонить можно',p_sms:'Только SMS, не звонить',p_none:'Нет согласия на звонки и SMS',sms_ok:'SMS можно',
+ d_brief:'Бриф',d_contact:'Контакт',d_out:'Итог',d_move:'Перенос',close:'Закрыть',copy:'Скопировать бриф',copied:'Бриф скопирован',copy_fail:'Скопируйте вручную',
+ hist:'Что уже записано',done_btn:'Разговор состоялся',noshow_btn:'Не вышел на связь',cancel_btn:'Отменить встречу',cancel_c:'отменить встречу',back_btn:'Вернуть в активные',again:'Нажмите ещё раз: ',
+ ok_done:'Отмечено: состоялась',ok_noshow:'Отмечено: не вышел на связь',ok_cancel:'Встреча отменена, время свободно',ok_back:'Встреча возвращена',
+ res:'Результат: не выбран',o_applied:'Подал заявку',o_follow_up:'Перезвонить',o_not_fit:'Не подходит',note_warn:'В заметку — только договорённости и следующий шаг. Без сведений о здоровье, SSN, документов и платёжных данных.',note_ph2:'Например: перезвонить во вторник после 18:00, обсуждали срок и покрытие в общих чертах',save_out:'Сохранить итог',need_out:'Выберите результат или напишите заметку',saved_out:'Итог сохранён',
+ move_p:'Сначала договоритесь с человеком о новом времени, потом выберите его здесь.',pick:'Выберите новое время',move_btn:'Перенести',moved:'Встреча перенесена',
+ rev_t:'Человек отозвал согласие',rev_calls:'Просил не звонить',rev_sms:'Просил не писать SMS',rev_all:'Просил больше не связываться',rev_ok:'Отзыв согласия записан',consent:'Согласие',given:'дано',
+ e_bad_key:'Код не подошёл. Проверьте и введите ещё раз.',e_locked:'Слишком много неверных попыток. Подождите 15 минут.',e_slot_taken:'Это время уже занято другой встречей.',e_slot_unavailable:'Это время недоступно: вне графика или закрыто.',e_bad_value:'Проверьте время и даты: конец должен быть позже начала.',e_bad_hours:'График не сохранён: проверьте интервалы.',e_unknown_booking:'Встреча не найдена. Обновите страницу.',e_not_booked:'Перенести можно только активную встречу.',e_network:'Нет связи с сервером. Проверьте интернет и нажмите «Обновить».',e_invite:'Эта ссылка уже использована или устарела. Попросите владельца офиса прислать новую.',e_fail:'Не получилось: ',
+ wd:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],lines:{life:'Страхование жизни',retire:'Доход на пенсии',disab:'Нетрудоспособность',ltc:'Долгосрочный уход',unsure:'Не определился'}}};
+const t=k=>I[lang][k]!==undefined?I[lang][k]:I.en[k]!==undefined?I.en[k]:k,er=c=>I[lang]['e_'+c]||t('e_fail')+c;
+let D=null,LD=null,sec='home',sub={meet:'up',leads:'all',sched:'hours'},dtab='brief',draftHours=null,busy=false;
+function say(x){const m=$('#msg');m.textContent=x;m.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>m.hidden=true,4200)}
+async function rpc(fn,body){let j;try{const r=await fetch(SB+fn,{method:'POST',headers:HD,body:JSON.stringify(body)});j=await r.json()}catch(e){throw new Error('network')}if(!j||j.error||!j.ok)throw new Error(j&&j.error||'network');return j}
+async function api(action,p){D=await rpc('cabinet_do',{p_key:key,p_action:action||'load',p:p||{}});return D}
+async function act(action,p,okText){if(busy)return false;busy=true;try{await api(action,p);if(okText)say(okText);render();return true}catch(e){if(e.message==='bad_key'||e.message==='locked')lock(er(e.message));else say(er(e.message));return false}finally{busy=false}}
+async function loadLeads(){try{LD=await rpc('cabinet_leads',{p_key:key});if(sec==='leads'||sec==='home')render()}catch(e){if(sec==='leads')say(er('network'))}}
 /* time, always New York */
-const fD=new Intl.DateTimeFormat('ru-RU',{timeZone:TZ,weekday:'short',day:'numeric',month:'long'}),fT=new Intl.DateTimeFormat('ru-RU',{timeZone:TZ,hour:'2-digit',minute:'2-digit'}),fK=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}),fE=new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
-const day=i=>fD.format(new Date(i)),tm=i=>fT.format(new Date(i)),dk=i=>fK.format(new Date(i));
-function wall(t){const p={};new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour12:false,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(new Date(t)).forEach(x=>p[x.type]=x.value);return Date.UTC(+p.year,p.month-1,+p.day,p.hour%24,+p.minute)}
-function nyIso(d,min){const a=d.split('-').map(Number),t=Date.UTC(a[0],a[1]-1,a[2],0,min);return new Date(t+(t-wall(t))).toISOString()}
+const loc=()=>lang==='ru'?'ru-RU':'en-US',F=(o)=>new Intl.DateTimeFormat(loc(),Object.assign({timeZone:TZ},o));
+const day=i=>F({weekday:'short',day:'numeric',month:'long'}).format(new Date(i)),tm=i=>F({hour:'2-digit',minute:'2-digit'}).format(new Date(i)),dk=i=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(i));
+const fE=new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+function wall(x){const p={};new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour12:false,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(new Date(x)).forEach(q=>p[q.type]=q.value);return Date.UTC(+p.year,p.month-1,+p.day,p.hour%24,+p.minute)}
+function nyIso(d,min){const a=d.split('-').map(Number),x=Date.UTC(a[0],a[1]-1,a[2],0,min);return new Date(x+(x-wall(x))).toISOString()}
 const mm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-function until(i){const m=Math.round((new Date(i)-Date.now())/6e4);if(m<-30)return'прошло';if(m<=0)return'сейчас';if(m<60)return'через '+m+' мин';const hh=Math.floor(m/60);if(hh<24)return'через '+hh+' ч '+(m%60)+' мин';return'через '+Math.floor(hh/24)+' дн.'}
+function until(i){const m=Math.round((new Date(i)-Date.now())/6e4);if(m<=0)return t('now');if(m<60)return t('in')+' '+m+' '+t('min');const hh=Math.floor(m/60);if(hh<24)return t('in')+' '+hh+' '+t('hr')+' '+(m%60)+' '+t('min');return t('in')+' '+Math.floor(hh/24)+' '+t('dd')}
 /* lead helpers */
-const LINE={life:'Life',retire:'Retirement',disab:'Disability',ltc:'Long-term care',unsure:'Not decided'},LINER={life:'Страхование жизни',retire:'Доход на пенсии',disab:'Нетрудоспособность',ltc:'Долгосрочный уход',unsure:'Не определился'};
-const ASK={life:'health and tobacco, coverage amount and term, beneficiaries, existing policies',retire:'current savings and contributions, income need, comfort with risk, existing accounts',disab:'occupation details, income to protect, employer benefits, waiting and benefit period',ltc:'health history, budget for care, existing coverage, family support',unsure:'which of the four directions matters most and why'};
-const canCall=l=>!!(l.phone&&l.consent_call&&!l.unsubscribed),canSms=l=>!!(l.phone&&l.consent_sms&&!l.unsubscribed);
-function phoneNote(l){if(!l.phone)return['no phone','Телефона нет','no'];if(l.unsubscribed)return['phone — contact withdrawn, do not call or text','Отозвал согласие: не звонить и не писать','no'];if(!l.consent_version)return['phone — v1 consent only, do not call or text (email only)','Старое согласие: только email','no'];if(l.consent_call)return['phone — calls OK','Звонить можно','ok'];if(l.consent_sms)return['phone — texts only, do not call','Только SMS, не звонить','wait'];return['phone — no call or text consent','Нет согласия на звонки и SMS','no']}
+const LINE={life:'Life',retire:'Retirement',disab:'Disability',ltc:'Long-term care',unsure:'Not decided'},ASK={life:'health and tobacco, coverage amount and term, beneficiaries, existing policies',retire:'current savings and contributions, income need, comfort with risk, existing accounts',disab:'occupation details, income to protect, employer benefits, waiting and benefit period',ltc:'health history, budget for care, existing coverage, family support',unsure:'which of the four directions matters most and why'};
+const lineL=l=>t('lines')[l]||'—',canCall=l=>!!(l.phone&&l.consent_call&&!l.unsubscribed),canSms=l=>!!(l.phone&&l.consent_sms&&!l.unsubscribed);
+function phoneNote(l){if(!l.phone)return['no phone','p_nophone','no'];if(l.unsubscribed)return['phone — contact withdrawn, do not call or text','p_unsub','no'];if(!l.consent_version)return['phone — v1 consent only, do not call or text (email only)','p_v1','no'];if(l.consent_call)return['phone — calls OK','p_ok','ok'];if(l.consent_sms)return['phone — texts only, do not call','p_sms','wait'];return['phone — no call or text consent','p_none','no']}
 function brief(b){const l=b.lead,d=l.details||{},dec={me:'alone',both:'with spouse',ask:'wants to consult someone first'}[l.decider]||'—',tl={now:'this month',soon:'1–3 months',later:'just exploring'}[l.timeline]||'—',cons=['email',l.consent_call&&'calls',l.consent_sms&&'SMS'].filter(Boolean).join(', ');
- return['CONSULTATION BRIEF — '+(LINE[l.line]||'—'),fE.format(new Date(b.slot))+' ET · '+b.channel+' · '+(l.lang==='ru'?'RU':'EN'),'',
- 'Person      '+l.name+', age range '+(l.age_band||'—')+', '+(l.state||'—')+' resident, decides: '+dec,
- 'Contact     '+l.email+' · '+(l.phone?l.phone+' · ':'')+phoneNote(l)[0]+' · consent given '+(l.consent_at?dk(l.consent_at):'—')+' ('+cons+')',
- 'Request     '+(LINE[l.line]||'—')+': '+(d.q1||'—')+'; '+(d.q2||'—'),
- 'Timing      wants to decide '+tl+' · category '+(l.category||'—')+', score '+(l.score??'—')+' · source '+(l.source||'—'),
- 'Ask on the call (not collected by the office)','  '+ASK[l.line||'unsure'],
- 'After call  outcome: applied / follow-up date / not a fit — fill in below'].join('\n')}
-const ST={booked:['Назначена','wait'],done:['Состоялась','ok'],no_show:['Не вышел на связь','no'],cancelled:['Отменена','no']},OUT={applied:'Подал заявку',follow_up:'Перезвонить',not_fit:'Не подходит'};
-const live=()=>D.bookings.filter(b=>b.status==='booked'&&new Date(b.slot)>Date.now()-18e5).sort((a,b)=>new Date(a.slot)-new Date(b.slot));
-/* views */
-function bkRow(b){const pn=phoneNote(b.lead);return h('button',{class:'bk',type:'button',onclick:()=>openB(b.id)},h('span',{class:'t'},tm(b.slot)),h('span',{class:'x'},h('b',null,b.lead.name),h('small',null,LINER[b.lead.line]||'—',' · ',b.channel==='video'?'видео':'звонок')),h('span',{class:'pill '+(b.status==='booked'?pn[2]:ST[b.status][1])},b.status==='booked'?pn[1]:ST[b.status][0]))}
-function vToday(){const L=live(),n=L[0],today=dk(Date.now()),m=[];
- if(n){const l=n.lead,pn=phoneNote(l),c=h('section',{class:'card next'},h('small',null,'Ближайшая встреча · '+until(n.slot)),h('p',{class:'when'},tm(n.slot)),h('p',{class:'mut'},day(n.slot)+' · по Нью-Йорку'),h('p',{class:'who'},l.name),h('p',{class:'row'},h('span',{class:'pill'},LINER[l.line]||'—'),h('span',{class:'pill'},n.channel==='video'?'Видео':'Звонок'),h('span',{class:'pill '+pn[2]},pn[1])));
-  const r=h('p',{class:'row',style:'margin-top:14px'});if(n.channel!=='video'&&canCall(l))r.append(h('a',{class:'call',href:'tel:'+l.phone},'Позвонить '+l.phone));r.append(h('button',{type:'button',onclick:()=>openB(n.id)},'Открыть бриф'));c.append(r);
-  if(n.channel!=='video'&&!canCall(l))c.append(h('p',{class:'stopbox'},'Звонить нельзя: '+pn[1].toLowerCase()+'. Свяжитесь по email.'));
-  if(n.channel==='video')c.append(h('p',{class:'mut'},'Видеовстреча: ссылку отправьте письмом на '+l.email+'.'));m.push(c)}
- else m.push(h('section',{class:'card'},h('h3',{style:'margin-top:0'},'Записей пока нет'),h('p',{class:'mut'},'Когда человек запишется на консультацию на сайте, встреча появится здесь с брифом и контактами.')));
- const rest=L.slice(1).filter(b=>dk(b.slot)===today);if(rest.length){m.push(h('h3',null,'Ещё сегодня'));rest.forEach(b=>m.push(bkRow(b)))}
- const wk=Date.now()+7*864e5,f7=D.free.filter(s=>new Date(s)<wk).length;
- m.push(h('h3',null,'Коротко'),h('div',{class:'stats'},h('div',null,h('b',null,String(L.length)),h('small',null,'встреч впереди')),h('div',null,h('b',null,String(f7)),h('small',null,'свободных слотов на 7 дней')),h('div',null,h('b',null,String(D.funnel.week)),h('small',null,'заявок за 7 дней'))));return m}
-function vList(){const L=live(),past=D.bookings.filter(b=>!L.includes(b)).sort((a,b)=>new Date(b.slot)-new Date(a.slot)),m=[h('h2',null,'Записи')];
- if(!L.length)m.push(h('p',{class:'mut'},'Активных записей нет.'));let cur='';L.forEach(b=>{const d=day(b.slot);if(d!==cur){cur=d;m.push(h('p',{class:'day'},d))}m.push(bkRow(b))});
- if(past.length){m.push(h('h3',null,'Прошедшие и закрытые, 30 дней'));past.forEach(b=>m.push(h('p',{class:'mut',style:'margin:10px 0 0'},day(b.slot)),bkRow(b)))}return m}
-let LD=null;const HD={apikey:PK,Authorization:'Bearer '+PK,'Content-Type':'application/json'};
-async function loadLeads(){try{const r=await fetch(SB.replace('cabinet_do','cabinet_leads'),{method:'POST',headers:HD,body:JSON.stringify({p_key:key})}),j=await r.json();if(j&&j.ok){LD=j;if(tab==='leads')render()}else say(ERR.network)}catch(e){say(ERR.network)}}
-function leadStage(l){return l.unsubscribed?['Отписался','no']:l.stage==='call_done'?['Консультация прошла','ok']:l.booked?['Записан на встречу','ok']:l.category==='A'?['Готов к встрече, ждём запись','wait']:l.category==='X'?['Другой штат','no']:['Офис ведёт письмами','wait']}
-function vLeads(){const m=[h('h2',null,'Заявки'),h('p',{class:'mut'},'Все, кто оставил заявку на сайте. Офис ведёт их письмами до записи. Звоните вы только тем, кто записался и дал согласие на звонки.')];
- if(!LD){m.push(h('p',{class:'mut'},'Загружаю…'));return m}const c=LD.counts;
- m.push(h('div',{class:'stats'},h('div',null,h('b',null,String(c.total)),h('small',null,'всего заявок')),h('div',null,h('b',null,String(c.a)),h('small',null,'готовы к встрече')),h('div',null,h('b',null,String(c.week)),h('small',null,'за 7 дней'))));
- if(!LD.leads.length)m.push(h('section',{class:'card'},h('p',{class:'mut'},'Заявок пока нет. Они появятся здесь, как только люди начнут заполнять форму на сайте.')));
- LD.leads.forEach(l=>{const st=leadStage(l);m.push(h('div',{class:'bk'},h('span',{class:'x'},h('b',null,l.name),h('small',null,(LINER[l.line]||'—')+' · '+day(l.created_at))),h('span',{class:'pill '+st[1]},st[0])))});return m}
-async function redeem(tok){try{const r=await fetch(SB.replace('cabinet_do','cabinet_redeem'),{method:'POST',headers:HD,body:JSON.stringify({p_invite:tok})}),j=await r.json();if(j&&j.ok&&j.key){key=j.key;try{localStorage.setItem(LS,key)}catch(e){}return''}return j&&j.error==='locked'?ERR.locked:'Эта ссылка уже использована или устарела. Попросите владельца офиса прислать новую.'}catch(e){return ERR.network}}
-const WD=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
-function tsel(v,from,to,on){const s=h('select',{onchange:e=>on(+e.target.value),'aria-label':'Время'});for(let m=from;m<=to;m+=30)s.append(h('option',{value:m,selected:m===v},mm(m)));return s}
-function vHours(){if(!draftHours)draftHours=D.hours.map(x=>({...x}));const m=[h('h2',null,'График приёма'),h('p',{class:'mut'},'Время по Нью-Йорку, слоты по 30 минут. На сайте люди видят только свободное время из этого графика. Уже назначенные встречи при изменении графика не отменяются.')],box=h('section',{class:'card'});
- WD.forEach((w,i)=>{const dw=i+1,iv=h('div',{class:'iv'}),rows=draftHours.filter(x=>x.dow===dw).sort((a,b)=>a.start_min-b.start_min);
-  if(!rows.length)iv.append(h('span',{class:'mut',style:'padding-top:10px'},'Выходной'));
-  rows.forEach(x=>iv.append(h('div',{class:'row'},tsel(x.start_min,420,1230,v=>{x.start_min=v}),h('span',null,'до'),tsel(x.end_min,450,1260,v=>{x.end_min=v}),h('button',{class:'lnk',type:'button',onclick:()=>{draftHours.splice(draftHours.indexOf(x),1);render()}},'убрать'))));
-  iv.append(h('button',{class:'lnk',type:'button',style:'align-self:flex-start',onclick:()=>{const last=rows[rows.length-1],s=last?Math.min(last.end_min+60,1200):600;draftHours.push({dow:dw,start_min:s,end_min:Math.min(s+180,1260)});render()}},'+ добавить время'));box.append(h('div',{class:'wd'},h('b',null,w),iv))});
- box.append(h('p',{class:'row',style:'margin-top:14px'},h('button',{class:'pri',type:'button',onclick:async()=>{const bad=draftHours.find(x=>x.end_min<=x.start_min);if(bad)return say(ERR.bad_value);if(await act('hours',{hours:draftHours},'График сохранён'))draftHours=null,render()}},'Сохранить график'),h('button',{type:'button',onclick:()=>{draftHours=null;render()}},'Отменить правки')));m.push(box);
- const d0=dk(Date.now()+864e5),st={d:d0,a:600,b:780,n:''},f=h('section',{class:'card'},h('h3',{style:'margin-top:0'},'Закрыть время: отпуск, врач, дела'),h('div',{class:'row'},h('input',{type:'date',value:d0,min:dk(Date.now()),'aria-label':'Дата',onchange:e=>st.d=e.target.value}),tsel(600,0,1410,v=>st.a=v),h('span',null,'до'),tsel(780,30,1440,v=>st.b=v)),h('p',null,h('input',{type:'text',maxLength:120,placeholder:'Заметка для себя (необязательно)',style:'width:100%','aria-label':'Заметка',oninput:e=>st.n=e.target.value})),h('button',{class:'pri',type:'button',onclick:()=>{if(!st.d||st.b<=st.a)return say(ERR.bad_value);act('block',{from:nyIso(st.d,st.a),to:nyIso(st.d,st.b),note:st.n},'Время закрыто')}},'Закрыть это время'));
- m.push(f);if(D.blocks.length){m.push(h('h3',null,'Закрытое время'));D.blocks.forEach(k=>m.push(h('div',{class:'card row'},h('span',{style:'flex:1'},h('b',null,day(k.from)+', '+tm(k.from)+'–'+tm(k.to)),k.note?h('small',{style:'display:block'},k.note):null),h('button',{type:'button',onclick:()=>act('unblock',{id:k.id},'Время снова открыто')},'Открыть'))))}return m}
-function vRules(){return[h('h2',null,'Памятка перед звонком'),h('section',{class:'card'},h('ul',{class:'rules'},
- ['Звоните только тем, у кого в карточке «Звонить можно». Если стоит «не звонить» — только видео или email.','Человек сказал «больше не звоните» или написал STOP — в карточке нажмите «Клиент просил не звонить». Отзыв исполняется в тот же день.','В заметки не записывайте сведения о здоровье, SSN, номера документов и платёжные данные. Это уходит только в анкету страховщика.','Не обещайте доходность и не называйте страхование жизни инвестицией. Условия, цены и выплаты объясняете только вы как лицензированный агент.','Офис не консультирует по полисам: агенты ИИ готовят запись, бриф и напоминания, решение и разговор — за вами.','После разговора отметьте итог: подал заявку, перезвонить (с датой) или не подходит. Так офис знает, что делать дальше.'].map(t=>h('li',null,t)))),
- h('p',{class:'mut'},'Вопросы по кабинету — владельцу офиса. Выйти с этого устройства: '),h('button',{type:'button',onclick:()=>{try{localStorage.removeItem(LS)}catch(e){}key='';lock()}},'Выйти и забыть код')]}
-function render(){if(!D)return;$('#main').replaceChildren(...({today:vToday,list:vList,leads:vLeads,hours:vHours,rules:vRules}[tab]||vToday)());document.querySelectorAll('nav button').forEach(b=>b.dataset.t===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('#sub').textContent='Tommy Life Insurance · обновлено в '+tm(D.now);if($('#dlg').open&&openB.id)openB(openB.id,true)}
-function two(btn,label,fn){let armed=0;btn.onclick=()=>{if(Date.now()-armed<5000)return fn();armed=Date.now();const o=btn.textContent;btn.textContent='Нажмите ещё раз: '+label;setTimeout(()=>{btn.textContent=o;armed=0},5000)}}
-function openB(id,keep){const b=D.bookings.find(x=>x.id===id),dl=$('#dlg');if(!b){dl.close();return}openB.id=id;const l=b.lead,pn=phoneNote(l),box=$('#din'),sc=keep?dl.scrollTop:0,st=openB.st&&openB.st.id===id?openB.st:(openB.st={id,out:'',fu:'',note:'',slot:''});
- const x=h('button',{type:'button',onclick:()=>{openB.id=null;dl.close()}},'Закрыть');
- const kids=[h('div',{class:'top'},h('div',null,h('h2',{style:'margin:0 0 4px'},l.name),h('p',{class:'mut'},day(b.slot)+', '+tm(b.slot)+' по Нью-Йорку · '+(b.channel==='video'?'видео':'звонок'))),x),
-  h('p',{class:'row'},h('span',{class:'pill '+ST[b.status][1]},ST[b.status][0]),h('span',{class:'pill '+pn[2]},pn[1]),canSms(l)?h('span',{class:'pill ok'},'SMS можно'):null)];
- const c=h('p',{class:'row'});if(canCall(l))c.append(h('a',{class:'call',href:'tel:'+l.phone},'Позвонить '+l.phone));else if(l.phone)c.append(h('span',{class:'stopbox',style:'margin:0'},l.phone+' — '+pn[1].toLowerCase()));c.append(h('a',{href:'mailto:'+l.email},l.email));kids.push(c);
- const pre=h('pre',null,brief(b));kids.push(h('h3',null,'Бриф консультации'),pre,h('button',{type:'button',onclick:()=>{navigator.clipboard&&navigator.clipboard.writeText(pre.textContent).then(()=>say('Бриф скопирован'),()=>say('Скопируйте вручную'))}},'Скопировать бриф'));
- if(b.notes.length){kids.push(h('h3',null,'Что уже записано'));b.notes.forEach(n=>kids.push(h('p',{class:'card',style:'margin:6px 0;padding:10px 12px'},h('small',null,day(n.at)+', '+tm(n.at)+(n.outcome?' · '+OUT[n.outcome]+(n.follow_up?' '+n.follow_up:''):'')),n.body?h('span',{style:'display:block'},n.body):null)))}
- kids.push(h('h3',null,'Итог встречи'));const sr=h('p',{class:'row'});
- if(b.status==='booked'){sr.append(h('button',{class:'go',type:'button',onclick:()=>act('status',{booking:id,status:'done'},'Отмечено: состоялась')},'Разговор состоялся'),h('button',{type:'button',onclick:()=>act('status',{booking:id,status:'no_show'},'Отмечено: не вышел на связь')},'Не вышел на связь'));const cb=h('button',{class:'stop',type:'button'},'Отменить запись');two(cb,'отменить запись',()=>act('status',{booking:id,status:'cancelled'},'Запись отменена, время свободно'));sr.append(cb)}
- else sr.append(h('button',{type:'button',onclick:()=>act('status',{booking:id,status:'booked'},'Запись возвращена')},'Вернуть в активные записи'));kids.push(sr);
- const fu=h('input',{type:'date',value:st.fu,hidden:st.out!=='follow_up','aria-label':'Дата, когда перезвонить',onchange:e=>st.fu=e.target.value}),os=h('select',{'aria-label':'Результат',onchange:e=>{st.out=e.target.value;fu.hidden=st.out!=='follow_up'}},h('option',{value:''},'Результат: не выбран'),Object.keys(OUT).map(k=>h('option',{value:k,selected:st.out===k},OUT[k])));
- kids.push(h('p',{class:'row'},os,fu),h('p',{class:'warnbox'},'В заметку — только договорённости и следующий шаг. Без сведений о здоровье, SSN, документов и платёжных данных.'),h('textarea',{maxLength:2000,placeholder:'Например: перезвонить во вторник после 18:00, обсуждали срок и сумму покрытия в общих чертах',value:st.note,'aria-label':'Заметка',oninput:e=>st.note=e.target.value}),
-  h('p',null,h('button',{class:'pri',type:'button',onclick:async()=>{if(!st.out&&!st.note.trim())return say('Выберите результат или напишите заметку');if(await act('status',{booking:id,outcome:st.out,follow_up:st.out==='follow_up'?st.fu:'',note:st.note},'Итог сохранён'))openB.st=null,openB(id)}},'Сохранить итог')));
- if(b.status==='booked'){const ms=h('select',{'aria-label':'Новое время',onchange:e=>st.slot=e.target.value},h('option',{value:''},'Выберите новое время'),D.free.slice(0,160).map(s=>h('option',{value:s,selected:st.slot===s},day(s)+', '+tm(s))));kids.push(h('h3',null,'Перенести встречу'),h('p',{class:'mut'},'Сначала договоритесь с человеком, потом выберите время.'),h('p',{class:'row'},ms,h('button',{type:'button',onclick:()=>st.slot?act('move',{booking:id,slot:st.slot},'Встреча перенесена'):say('Выберите новое время')},'Перенести')))}
- if(l.phone&&(l.consent_call||l.consent_sms)&&!l.unsubscribed){kids.push(h('h3',null,'Человек отозвал согласие'));const rr=h('p',{class:'row'});[['calls','Клиент просил не звонить','отзыв звонков'],['sms','Просил не писать SMS','отзыв SMS'],['all','Просил больше не связываться','полный отзыв']].forEach(a=>{const bt=h('button',{class:'stop',type:'button'},a[1]);two(bt,a[2],()=>act('revoke',{booking:id,scope:a[0]},'Отзыв согласия записан'));rr.append(bt)});kids.push(rr)}
- box.replaceChildren(...kids);if(!dl.open)dl.showModal();dl.scrollTop=sc}
-function lock(err){D=null;$('#app').hidden=true;$('#lock').hidden=false;const e=$('#lerr');e.hidden=!err;e.textContent=err||'';if($('#dlg').open)$('#dlg').close()}
-async function start(){const iv=/[#&]i=([A-Za-z0-9-]{8,64})/.exec(location.hash);if(iv){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(!key){const er=await redeem(iv[1]);if(er)return lock(er)}}if(!key)return lock();try{await api('load');$('#lock').hidden=true;$('#app').hidden=false;render()}catch(e){if(e.message==='bad_key'||e.message==='locked'){try{localStorage.removeItem(LS)}catch(x){}key='';lock(ERR[e.message])}else{lock(ERR.network)}}}
-$('#lf').onsubmit=e=>{e.preventDefault();key=$('#code').value.trim();try{localStorage.setItem(LS,key)}catch(x){}$('#code').value='';start()};
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;if(tab==='leads'){LD=null;loadLeads()}render();scrollTo(0,0)});
-$('#rf').onclick=()=>act('load',null,'Обновлено');
+ return['CONSULTATION BRIEF — '+(LINE[l.line]||'—'),fE.format(new Date(b.slot))+' ET · '+b.channel+' · '+(l.lang==='ru'?'RU':'EN'),'','Person      '+l.name+', age range '+(l.age_band||'—')+', '+(l.state||'—')+' resident, decides: '+dec,'Contact     '+l.email+' · '+(l.phone?l.phone+' · ':'')+phoneNote(l)[0]+' · consent given '+(l.consent_at?dk(l.consent_at):'—')+' ('+cons+')','Request     '+(LINE[l.line]||'—')+': '+(d.q1||'—')+'; '+(d.q2||'—'),'Timing      wants to decide '+tl+' · category '+(l.category||'—')+', score '+(l.score??'—')+' · source '+(l.source||'—'),'Ask on the call (not collected by the office)','  '+ASK[l.line||'unsure'],'After call  outcome: applied / follow-up date / not a fit — fill in under Outcome'].join('\n')}
+const STC={booked:'wait',done:'ok',no_show:'no',cancelled:'no'},live=()=>D.bookings.filter(b=>b.status==='booked'&&new Date(b.slot)>Date.now()-18e5).sort((a,b)=>new Date(a.slot)-new Date(b.slot));
+const IC={home:'M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6',meet:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',leads:'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21a7 7 0 0114 0M17 4a4 4 0 010 7M22 21a6 6 0 00-4-5.6',sched:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2',play:'M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h11M9 8h6'};
+function ico(k){const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS('http://www.w3.org/2000/svg','path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');p.setAttribute('d',IC[k]);s.append(p);return s}
+function subs(k,list){const w=h('div',{class:'subs',role:'tablist'});list.forEach(a=>w.append(h('button',{type:'button',role:'tab','aria-selected':String(sub[k]===a[0]),onclick:()=>{sub[k]=a[0];render()}},a[1])));return w}
+function bkRow(b){const pn=phoneNote(b.lead);return h('button',{class:'bk',type:'button',onclick:()=>openB(b.id)},h('span',{class:'t'},tm(b.slot)),h('span',{class:'x'},h('b',null,b.lead.name),h('small',null,lineL(b.lead.line)+' · '+(b.channel==='video'?t('video'):t('phone')))),h('span',{class:'pill '+(b.status==='booked'?pn[2]:STC[b.status])},b.status==='booked'?t(pn[1]):t('st_'+b.status)))}
+function ring(slot){const m=Math.max(0,(new Date(slot)-Date.now())/6e4),f=Math.max(.04,1-Math.min(m,1440)/1440),C=2*Math.PI*62,NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 148 148');
+ [['tr',C],['pr',C*f]].forEach(a=>{const c=document.createElementNS(NS,'circle');c.setAttribute('cx',74);c.setAttribute('cy',74);c.setAttribute('r',62);c.setAttribute('class',a[0]);c.setAttribute('stroke-dasharray',a[1].toFixed(1)+' '+C.toFixed(1));s.append(c)});return h('div',{class:'ring'},s,h('div',null,h('b',null,tm(slot)),h('small',null,until(slot))))}
+function kpi(v,l){return h('div',{class:'holo kpi'},h('b',null,String(v)),h('small',null,l))}
+function vHome(){const L=live(),n=L[0],today=dk(Date.now()),m=[],wk=Date.now()+7*864e5,f7=D.free.filter(s=>new Date(s)<wk).length;
+ if(n){const l=n.lead,pn=phoneNote(l),bx=h('div',null,h('span',{class:'pill live'},t('next')),h('p',{class:'who'},l.name),h('p',{class:'mut'},day(n.slot)+' · '+t('nyt')),h('p',{class:'row'},h('span',{class:'pill'},lineL(l.line)),h('span',{class:'pill'},n.channel==='video'?t('video'):t('phone')),h('span',{class:'pill '+pn[2]},t(pn[1])))),r=h('p',{class:'row',style:'margin-top:14px'});
+  if(n.channel!=='video'&&canCall(l))r.append(h('a',{class:'call',href:'tel:'+l.phone},t('callbtn')+' '+l.phone));r.append(h('button',{class:'btn pri',type:'button',onclick:()=>openB(n.id)},t('brief')));bx.append(r);
+  if(n.channel!=='video'&&!canCall(l))bx.append(h('p',{class:'stopbox'},t('nocall_t')));if(n.channel==='video')bx.append(h('p',{class:'mut'},t('video_t')+' '+l.email));m.push(h('section',{class:'holo hero'},ring(n.slot),bx))}
+ else m.push(h('section',{class:'holo empty'},h('b',null,t('none_t')),h('p',{class:'mut'},t('none_p'))));
+ m.push(h('div',{class:'grid g4',style:'margin-top:16px'},kpi(L.length,t('k_up')),kpi(f7,t('k_free')),kpi(D.funnel.week,t('k_week')),kpi(D.funnel.a,t('k_a'))));
+ const rest=L.filter(b=>dk(b.slot)===today&&b!==n),left=h('section',{class:'holo pad'},h('h3',{style:'margin-top:0'},t('today')));if(rest.length)rest.forEach(b=>left.append(bkRow(b)));else left.append(h('p',{class:'mut'},n&&dk(n.slot)===today?t('next')+': '+tm(n.slot):t('no_today')));
+ const right=h('section',{class:'holo pad'},h('h3',{style:'margin-top:0'},t('pipeline')));if(LD){const c=LD.counts,tot=Math.max(1,c.total);[['l_ready',c.a],['l_nurt',c.b+c.c],['l_other',c.x]].forEach(a=>right.append(h('div',{class:'slotday'},h('span',null,t(a[0])),h('span',{class:'bar'},h('i',{style:'width:'+Math.round(a[1]/tot*100)+'%'})),h('b',null,String(a[1])))))}else right.append(h('p',{class:'mut'},t('loading')));
+ right.append(h('p',{style:'margin-top:12px'},h('button',{class:'btn',type:'button',onclick:()=>go('leads')},t('all_leads'))));m.push(h('div',{class:'grid g2',style:'margin-top:16px'},left,right));return m}
+function vMeet(){const L=live(),today=dk(Date.now()),m=[subs('meet',[['up',t('s_up')+' · '+L.length],['today',t('s_today')],['closed',t('s_closed')]])],box=h('section',{class:'holo pad'});
+ if(sub.meet==='up'){if(!L.length)box.append(h('p',{class:'mut'},t('no_up')));let cur='';L.forEach(b=>{const d=day(b.slot);if(d!==cur){cur=d;box.append(h('p',{class:'day'},d))}box.append(bkRow(b))})}
+ else if(sub.meet==='today'){const T=L.filter(b=>dk(b.slot)===today);if(!T.length)box.append(h('p',{class:'mut'},t('no_today')));T.forEach(b=>box.append(bkRow(b)))}
+ else{const P=D.bookings.filter(b=>!L.includes(b)).sort((a,b)=>new Date(b.slot)-new Date(a.slot));if(!P.length)box.append(h('p',{class:'mut'},t('no_closed')));P.forEach(b=>box.append(h('p',{class:'day'},day(b.slot)),bkRow(b)))}m.push(box);return m}
+function leadStage(l){return l.unsubscribed?['ls_unsub','no']:l.stage==='call_done'?['ls_done','ok']:l.booked?['ls_booked','ok']:l.category==='A'?['ls_ready','wait']:l.category==='X'?['ls_x','no']:['ls_nurt','wait']}
+function vLeads(){const m=[h('p',{class:'mut'},t('leads_p'))];if(!LD){m.push(h('p',{class:'mut'},t('loading')));return m}const c=LD.counts,f={all:()=>true,ready:l=>l.category==='A',nurt:l=>l.category==='B'||l.category==='C',other:l=>l.category==='X'||l.unsubscribed}[sub.leads];
+ m.push(subs('leads',[['all',t('l_all')+' · '+c.total],['ready',t('l_ready')+' · '+c.a],['nurt',t('l_nurt')+' · '+(c.b+c.c)],['other',t('l_other')+' · '+c.x]]));const box=h('section',{class:'holo pad'}),L=LD.leads.filter(f);if(!L.length)box.append(h('p',{class:'mut'},t('no_leads')));
+ L.forEach(l=>{const s=leadStage(l);box.append(h('div',{class:'bk'},h('span',{class:'x'},h('b',null,l.name),h('small',null,lineL(l.line)+' · '+day(l.created_at))),h('span',{class:'pill '+s[1]},t(s[0]))))});m.push(box);return m}
+function tsel(v,from,to,on){const s=h('select',{onchange:e=>on(+e.target.value),'aria-label':'time'});for(let x=from;x<=to;x+=30)s.append(h('option',{value:x,selected:x===v},mm(x)));return s}
+function vSched(){const m=[subs('sched',[['hours',t('h_hours')],['off',t('h_off')],['free',t('h_free')]])];
+ if(sub.sched==='hours'){if(!draftHours)draftHours=D.hours.map(x=>({...x}));const box=h('section',{class:'holo pad'},h('p',{class:'mut'},t('hours_p')));
+  t('wd').forEach((w,i)=>{const dw=i+1,iv=h('div',{class:'iv'}),rows=draftHours.filter(x=>x.dow===dw).sort((a,b)=>a.start_min-b.start_min);if(!rows.length)iv.append(h('span',{class:'mut',style:'padding-top:11px'},t('dayoff')));
+   rows.forEach(x=>iv.append(h('div',{class:'row'},tsel(x.start_min,420,1230,v=>{x.start_min=v}),h('span',null,t('to')),tsel(x.end_min,450,1260,v=>{x.end_min=v}),h('button',{class:'lnk',type:'button',onclick:()=>{draftHours.splice(draftHours.indexOf(x),1);render()}},t('remove')))));
+   iv.append(h('button',{class:'lnk',type:'button',style:'align-self:flex-start',onclick:()=>{const last=rows[rows.length-1],s=last?Math.min(last.end_min+60,1200):600;draftHours.push({dow:dw,start_min:s,end_min:Math.min(s+180,1260)});render()}},t('addtime')));box.append(h('div',{class:'wd'},h('b',null,w),iv))});
+  box.append(h('p',{class:'row',style:'margin-top:16px'},h('button',{class:'btn pri',type:'button',onclick:async()=>{if(draftHours.find(x=>x.end_min<=x.start_min))return say(er('bad_value'));if(await act('hours',{hours:draftHours},t('saved_hours')))draftHours=null,render()}},t('save_hours')),h('button',{class:'btn',type:'button',onclick:()=>{draftHours=null;render()}},t('undo'))));m.push(box)}
+ else if(sub.sched==='off'){const d0=dk(Date.now()+864e5),st={d:d0,a:600,b:780,n:''};m.push(h('section',{class:'holo pad'},h('h3',{style:'margin-top:0'},t('off_t')),h('div',{class:'row'},h('input',{type:'date',value:d0,min:dk(Date.now()),'aria-label':'date',onchange:e=>st.d=e.target.value}),tsel(600,0,1410,v=>st.a=v),h('span',null,t('to')),tsel(780,30,1440,v=>st.b=v)),h('p',null,h('input',{type:'text',maxLength:120,placeholder:t('note_ph'),style:'width:100%','aria-label':'note',oninput:e=>st.n=e.target.value})),h('button',{class:'btn pri',type:'button',onclick:()=>{if(!st.d||st.b<=st.a)return say(er('bad_value'));act('block',{from:nyIso(st.d,st.a),to:nyIso(st.d,st.b),note:st.n},t('closed_ok'))}},t('close_btn'))));
+  const box=h('section',{class:'holo pad',style:'margin-top:16px'},h('h3',{style:'margin-top:0'},t('closed_list')));if(!D.blocks.length)box.append(h('p',{class:'mut'},t('no_off')));D.blocks.forEach(k=>box.append(h('div',{class:'bk'},h('span',{class:'x'},h('b',null,day(k.from)+', '+tm(k.from)+'–'+tm(k.to)),k.note?h('small',null,k.note):null),h('button',{class:'btn',type:'button',onclick:()=>act('unblock',{id:k.id},t('opened_ok'))},t('open_btn')))));m.push(box)}
+ else{const by={};D.free.forEach(s=>{const k=dk(s);(by[k]=by[k]||[]).push(s)});const box=h('section',{class:'holo pad'},h('p',{class:'mut'},t('free_p'))),mx=Math.max(1,...Object.values(by).map(a=>a.length));Object.keys(by).slice(0,14).forEach(k=>box.append(h('div',{class:'slotday'},h('span',{style:'min-width:150px'},day(by[k][0])),h('span',{class:'bar'},h('i',{style:'width:'+Math.round(by[k].length/mx*100)+'%'})),h('b',null,by[k].length+' '+t('slots')))));m.push(box)}return m}
+function vPlay(){return[h('section',{class:'holo pad'},h('h3',{style:'margin-top:0'},t('play_t')),h('ul',{class:'rules'},['r1','r2','r3','r4','r5','r6'].map((k,i)=>h('li',{'data-n':String(i+1)},t(k))))),h('p',{style:'margin-top:18px'},h('button',{class:'btn stop',type:'button',onclick:()=>{store.del(LS);key='';lock()}},t('signout')))]}
+function go(s){sec=s;if(s==='leads')loadLeads();render();scrollTo(0,0)}
+function chrome(){document.documentElement.lang=lang;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===lang)));[['lk_t'],['lk_p'],['lk_l'],['lk_b']].forEach(a=>{$('#'+a[0]).textContent=t(a[0])});$('#rf').textContent=t('refresh');$('#foot').textContent=t('foot');
+ const hr=+new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',hour12:false}).format(new Date())%24;$('#hi').textContent=(hr<12?t('morning'):hr<18?t('day'):t('evening'))+', Tommy';$('#clock').textContent=t('ny')+' · '+tm(Date.now());
+ const nav=$('#nav');nav.replaceChildren(...['home','meet','leads','sched','play'].map(k=>{const b=h('button',{class:'nav',type:'button',onclick:()=>go(k)},ico(k),h('span',null,t('n_'+k)));if(k===sec)b.setAttribute('aria-current','page');if(k==='meet'&&D){const n=live().length;if(n)b.append(h('i',null,String(n)))}return b}))}
+function render(){chrome();if(!D)return;$('#sub').textContent=t('hi_sub')+' · '+t('upd')+' '+tm(D.now);$('#main').replaceChildren(h('h2',{style:'margin:8px 0 4px'},t('n_'+sec)),...({home:vHome,meet:vMeet,leads:vLeads,sched:vSched,play:vPlay}[sec]||vHome)());if($('#dlg').open&&openB.id)openB(openB.id,true)}
+function two(btn,label,fn){let armed=0;btn.onclick=()=>{if(Date.now()-armed<5000)return fn();armed=Date.now();const o=btn.textContent;btn.textContent=t('again')+label;setTimeout(()=>{btn.textContent=o;armed=0},5000)}}
+function openB(id,keep){const b=D.bookings.find(x=>x.id===id),dl=$('#dlg');if(!b){dl.close();return}openB.id=id;const l=b.lead,pn=phoneNote(l),box=$('#din'),sc=keep?box.scrollTop:0,st=openB.st&&openB.st.id===id?openB.st:(openB.st={id,out:'',fu:'',note:'',slot:''});
+ const tabs=[['brief',t('d_brief')],['contact',t('d_contact')],['out',t('d_out')]];if(b.status==='booked')tabs.push(['move',t('d_move')]);if(!tabs.find(a=>a[0]===dtab))dtab='brief';
+ const tb=h('div',{class:'subs',role:'tablist'});tabs.forEach(a=>tb.append(h('button',{type:'button',role:'tab','aria-selected':String(dtab===a[0]),onclick:()=>{dtab=a[0];openB(id)}},a[1])));
+ const kids=[h('div',{class:'head'},h('div',null,h('h2',null,l.name),h('p',{class:'mut'},day(b.slot)+', '+tm(b.slot)+' · '+t('nyt')+' · '+(b.channel==='video'?t('video'):t('phone')))),h('button',{class:'btn',type:'button',onclick:()=>{openB.id=null;dl.close()}},t('close'))),
+  h('p',{class:'row',style:'margin:10px 0 2px'},h('span',{class:'pill '+STC[b.status]},t('st_'+b.status)),h('span',{class:'pill '+pn[2]},t(pn[1])),canSms(l)?h('span',{class:'pill ok'},t('sms_ok')):null),tb];
+ if(dtab==='brief'){const pre=h('pre',null,brief(b));kids.push(pre,h('button',{class:'btn',type:'button',onclick:()=>{navigator.clipboard?navigator.clipboard.writeText(pre.textContent).then(()=>say(t('copied')),()=>say(t('copy_fail'))):say(t('copy_fail'))}},t('copy')))}
+ if(dtab==='contact'){const c=h('p',{class:'row'});if(canCall(l))c.append(h('a',{class:'call',href:'tel:'+l.phone},t('callbtn')+' '+l.phone));else if(l.phone)c.append(h('span',{class:'stopbox',style:'margin:0'},l.phone+' — '+t(pn[1])));c.append(h('a',{href:'mailto:'+l.email},l.email));kids.push(c,h('p',{class:'mut'},t('consent')+': '+t(pn[1])+(l.consent_at?' · '+t('given')+' '+dk(l.consent_at):'')));
+  if(l.phone&&(l.consent_call||l.consent_sms)&&!l.unsubscribed){kids.push(h('h3',null,t('rev_t')));const rr=h('p',{class:'row'});[['calls','rev_calls'],['sms','rev_sms'],['all','rev_all']].forEach(a=>{const bt=h('button',{class:'btn stop',type:'button'},t(a[1]));two(bt,t(a[1]).toLowerCase(),()=>act('revoke',{booking:id,scope:a[0]},t('rev_ok')));rr.append(bt)});kids.push(rr)}}
+ if(dtab==='out'){const sr=h('p',{class:'row'});if(b.status==='booked'){sr.append(h('button',{class:'btn go',type:'button',onclick:()=>act('status',{booking:id,status:'done'},t('ok_done'))},t('done_btn')),h('button',{class:'btn',type:'button',onclick:()=>act('status',{booking:id,status:'no_show'},t('ok_noshow'))},t('noshow_btn')));const cb=h('button',{class:'btn stop',type:'button'},t('cancel_btn'));two(cb,t('cancel_c'),()=>act('status',{booking:id,status:'cancelled'},t('ok_cancel')));sr.append(cb)}else sr.append(h('button',{class:'btn',type:'button',onclick:()=>act('status',{booking:id,status:'booked'},t('ok_back'))},t('back_btn')));kids.push(sr);
+  const fu=h('input',{type:'date',value:st.fu,hidden:st.out!=='follow_up','aria-label':'follow-up date',onchange:e=>st.fu=e.target.value}),os=h('select',{'aria-label':'result',onchange:e=>{st.out=e.target.value;fu.hidden=st.out!=='follow_up'}},h('option',{value:''},t('res')),['applied','follow_up','not_fit'].map(k=>h('option',{value:k,selected:st.out===k},t('o_'+k))));
+  kids.push(h('p',{class:'row',style:'margin-top:14px'},os,fu),h('p',{class:'warnbox'},t('note_warn')),h('textarea',{maxLength:2000,placeholder:t('note_ph2'),value:st.note,'aria-label':'note',oninput:e=>st.note=e.target.value}),h('p',null,h('button',{class:'btn pri',type:'button',onclick:async()=>{if(!st.out&&!st.note.trim())return say(t('need_out'));if(await act('status',{booking:id,outcome:st.out,follow_up:st.out==='follow_up'?st.fu:'',note:st.note},t('saved_out')))openB.st=null,openB(id)}},t('save_out'))));
+  if(b.notes.length){kids.push(h('h3',null,t('hist')));b.notes.forEach(n=>kids.push(h('div',{class:'bk'},h('span',{class:'x'},h('small',null,day(n.at)+', '+tm(n.at)+(n.outcome?' · '+t('o_'+n.outcome)+(n.follow_up?' '+n.follow_up:''):'')),n.body?h('b',{style:'font-weight:600;white-space:normal'},n.body):null))))}}
+ if(dtab==='move'){const ms=h('select',{'aria-label':'new time',onchange:e=>st.slot=e.target.value},h('option',{value:''},t('pick')),D.free.slice(0,160).map(s=>h('option',{value:s,selected:st.slot===s},day(s)+', '+tm(s))));kids.push(h('p',{class:'mut'},t('move_p')),h('p',{class:'row'},ms,h('button',{class:'btn pri',type:'button',onclick:()=>st.slot?act('move',{booking:id,slot:st.slot},t('moved')):say(t('pick'))},t('move_btn'))))}
+ box.replaceChildren(...kids);if(!dl.open)dl.showModal();box.scrollTop=sc}
+function lock(err){D=null;chrome();$('#app').hidden=true;$('#lock').hidden=false;const e=$('#lerr');e.hidden=!err;e.textContent=err||'';if($('#dlg').open)$('#dlg').close()}
+async function redeem(tok){try{const j=await rpc('cabinet_redeem',{p_invite:tok});key=j.key;store.set(LS,key);return''}catch(e){return e.message==='locked'?er('locked'):e.message==='network'?er('network'):t('e_invite')}}
+async function start(){chrome();const iv=/[#&]i=([A-Za-z0-9-]{8,64})/.exec(location.hash);if(iv){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(!key){const x=await redeem(iv[1]);if(x)return lock(x)}}if(!key)return lock();
+ try{await api('load');$('#lock').hidden=true;$('#app').hidden=false;render();loadLeads()}catch(e){if(e.message==='bad_key'||e.message==='locked'){store.del(LS);key='';lock(er(e.message))}else lock(er('network'))}}
+$('#lf').onsubmit=e=>{e.preventDefault();key=$('#code').value.trim();store.set(LS,key);$('#code').value='';start()};
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;store.set(LL,lang);render()});
+$('#rf').onclick=()=>{act('load',null,t('refresh')+' ✓');if(sec==='leads'||sec==='home')loadLeads()};
 $('#dlg').addEventListener('close',()=>{openB.id=null});
-setInterval(()=>{if(D&&!document.hidden&&!$('#dlg').open&&!draftHours)act('load')},120000);
+setInterval(()=>{if(D&&!document.hidden&&!$('#dlg').open&&!draftHours)act('load');else if(D)chrome()},120000);
 start();
 </script>
 </body>
