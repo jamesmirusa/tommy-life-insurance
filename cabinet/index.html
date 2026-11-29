@@ -68,14 +68,14 @@ ul.rules{padding-left:20px}ul.rules li{margin:8px 0}
 <div id="lock" hidden>
  <img src="../symbol.svg" alt="">
  <h2>Кабинет агента</h2>
- <p class="mut">Tommy Life Insurance. Введите код доступа, который вам передали. На этом устройстве он запомнится.</p>
+ <p class="mut">Tommy Life Insurance. Откройте ссылку-приглашение от владельца офиса или введите код доступа. На этом устройстве вход запомнится.</p>
  <form id="lf"><label for="code" class="mut">Код доступа</label><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" required>
  <button class="pri" type="submit">Войти</button></form>
  <p id="lerr" class="stopbox" hidden></p>
 </div>
 <div id="app" hidden>
  <header><img src="../symbol.svg" alt=""><div><h1>Кабинет агента</h1><small id="sub">Tommy Life Insurance</small></div><button id="rf" type="button">Обновить</button></header>
- <nav aria-label="Разделы"><button data-t="today" type="button">Сегодня</button><button data-t="list" type="button">Записи</button><button data-t="hours" type="button">График</button><button data-t="rules" type="button">Памятка</button></nav>
+ <nav aria-label="Разделы"><button data-t="today" type="button">Сегодня</button><button data-t="list" type="button">Записи</button><button data-t="leads" type="button">Заявки</button><button data-t="hours" type="button">График</button><button data-t="rules" type="button">Памятка</button></nav>
  <main id="main"></main>
 </div>
 <dialog id="dlg"><div class="in" id="din"></div></dialog>
@@ -128,6 +128,15 @@ function vToday(){const L=live(),n=L[0],today=dk(Date.now()),m=[];
 function vList(){const L=live(),past=D.bookings.filter(b=>!L.includes(b)).sort((a,b)=>new Date(b.slot)-new Date(a.slot)),m=[h('h2',null,'Записи')];
  if(!L.length)m.push(h('p',{class:'mut'},'Активных записей нет.'));let cur='';L.forEach(b=>{const d=day(b.slot);if(d!==cur){cur=d;m.push(h('p',{class:'day'},d))}m.push(bkRow(b))});
  if(past.length){m.push(h('h3',null,'Прошедшие и закрытые, 30 дней'));past.forEach(b=>m.push(h('p',{class:'mut',style:'margin:10px 0 0'},day(b.slot)),bkRow(b)))}return m}
+let LD=null;const HD={apikey:PK,Authorization:'Bearer '+PK,'Content-Type':'application/json'};
+async function loadLeads(){try{const r=await fetch(SB.replace('cabinet_do','cabinet_leads'),{method:'POST',headers:HD,body:JSON.stringify({p_key:key})}),j=await r.json();if(j&&j.ok){LD=j;if(tab==='leads')render()}else say(ERR.network)}catch(e){say(ERR.network)}}
+function leadStage(l){return l.unsubscribed?['Отписался','no']:l.stage==='call_done'?['Консультация прошла','ok']:l.booked?['Записан на встречу','ok']:l.category==='A'?['Готов к встрече, ждём запись','wait']:l.category==='X'?['Другой штат','no']:['Офис ведёт письмами','wait']}
+function vLeads(){const m=[h('h2',null,'Заявки'),h('p',{class:'mut'},'Все, кто оставил заявку на сайте. Офис ведёт их письмами до записи. Звоните вы только тем, кто записался и дал согласие на звонки.')];
+ if(!LD){m.push(h('p',{class:'mut'},'Загружаю…'));return m}const c=LD.counts;
+ m.push(h('div',{class:'stats'},h('div',null,h('b',null,String(c.total)),h('small',null,'всего заявок')),h('div',null,h('b',null,String(c.a)),h('small',null,'готовы к встрече')),h('div',null,h('b',null,String(c.week)),h('small',null,'за 7 дней'))));
+ if(!LD.leads.length)m.push(h('section',{class:'card'},h('p',{class:'mut'},'Заявок пока нет. Они появятся здесь, как только люди начнут заполнять форму на сайте.')));
+ LD.leads.forEach(l=>{const st=leadStage(l);m.push(h('div',{class:'bk'},h('span',{class:'x'},h('b',null,l.name),h('small',null,(LINER[l.line]||'—')+' · '+day(l.created_at))),h('span',{class:'pill '+st[1]},st[0])))});return m}
+async function redeem(tok){try{const r=await fetch(SB.replace('cabinet_do','cabinet_redeem'),{method:'POST',headers:HD,body:JSON.stringify({p_invite:tok})}),j=await r.json();if(j&&j.ok&&j.key){key=j.key;try{localStorage.setItem(LS,key)}catch(e){}return''}return j&&j.error==='locked'?ERR.locked:'Эта ссылка уже использована или устарела. Попросите владельца офиса прислать новую.'}catch(e){return ERR.network}}
 const WD=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
 function tsel(v,from,to,on){const s=h('select',{onchange:e=>on(+e.target.value),'aria-label':'Время'});for(let m=from;m<=to;m+=30)s.append(h('option',{value:m,selected:m===v},mm(m)));return s}
 function vHours(){if(!draftHours)draftHours=D.hours.map(x=>({...x}));const m=[h('h2',null,'График приёма'),h('p',{class:'mut'},'Время по Нью-Йорку, слоты по 30 минут. На сайте люди видят только свободное время из этого графика. Уже назначенные встречи при изменении графика не отменяются.')],box=h('section',{class:'card'});
@@ -141,7 +150,7 @@ function vHours(){if(!draftHours)draftHours=D.hours.map(x=>({...x}));const m=[h(
 function vRules(){return[h('h2',null,'Памятка перед звонком'),h('section',{class:'card'},h('ul',{class:'rules'},
  ['Звоните только тем, у кого в карточке «Звонить можно». Если стоит «не звонить» — только видео или email.','Человек сказал «больше не звоните» или написал STOP — в карточке нажмите «Клиент просил не звонить». Отзыв исполняется в тот же день.','В заметки не записывайте сведения о здоровье, SSN, номера документов и платёжные данные. Это уходит только в анкету страховщика.','Не обещайте доходность и не называйте страхование жизни инвестицией. Условия, цены и выплаты объясняете только вы как лицензированный агент.','Офис не консультирует по полисам: агенты ИИ готовят запись, бриф и напоминания, решение и разговор — за вами.','После разговора отметьте итог: подал заявку, перезвонить (с датой) или не подходит. Так офис знает, что делать дальше.'].map(t=>h('li',null,t)))),
  h('p',{class:'mut'},'Вопросы по кабинету — владельцу офиса. Выйти с этого устройства: '),h('button',{type:'button',onclick:()=>{try{localStorage.removeItem(LS)}catch(e){}key='';lock()}},'Выйти и забыть код')]}
-function render(){if(!D)return;$('#main').replaceChildren(...({today:vToday,list:vList,hours:vHours,rules:vRules}[tab]||vToday)());document.querySelectorAll('nav button').forEach(b=>b.dataset.t===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('#sub').textContent='Tommy Life Insurance · обновлено в '+tm(D.now);if($('#dlg').open&&openB.id)openB(openB.id,true)}
+function render(){if(!D)return;$('#main').replaceChildren(...({today:vToday,list:vList,leads:vLeads,hours:vHours,rules:vRules}[tab]||vToday)());document.querySelectorAll('nav button').forEach(b=>b.dataset.t===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('#sub').textContent='Tommy Life Insurance · обновлено в '+tm(D.now);if($('#dlg').open&&openB.id)openB(openB.id,true)}
 function two(btn,label,fn){let armed=0;btn.onclick=()=>{if(Date.now()-armed<5000)return fn();armed=Date.now();const o=btn.textContent;btn.textContent='Нажмите ещё раз: '+label;setTimeout(()=>{btn.textContent=o;armed=0},5000)}}
 function openB(id,keep){const b=D.bookings.find(x=>x.id===id),dl=$('#dlg');if(!b){dl.close();return}openB.id=id;const l=b.lead,pn=phoneNote(l),box=$('#din'),sc=keep?dl.scrollTop:0,st=openB.st&&openB.st.id===id?openB.st:(openB.st={id,out:'',fu:'',note:'',slot:''});
  const x=h('button',{type:'button',onclick:()=>{openB.id=null;dl.close()}},'Закрыть');
@@ -160,9 +169,9 @@ function openB(id,keep){const b=D.bookings.find(x=>x.id===id),dl=$('#dlg');if(!b
  if(l.phone&&(l.consent_call||l.consent_sms)&&!l.unsubscribed){kids.push(h('h3',null,'Человек отозвал согласие'));const rr=h('p',{class:'row'});[['calls','Клиент просил не звонить','отзыв звонков'],['sms','Просил не писать SMS','отзыв SMS'],['all','Просил больше не связываться','полный отзыв']].forEach(a=>{const bt=h('button',{class:'stop',type:'button'},a[1]);two(bt,a[2],()=>act('revoke',{booking:id,scope:a[0]},'Отзыв согласия записан'));rr.append(bt)});kids.push(rr)}
  box.replaceChildren(...kids);if(!dl.open)dl.showModal();dl.scrollTop=sc}
 function lock(err){D=null;$('#app').hidden=true;$('#lock').hidden=false;const e=$('#lerr');e.hidden=!err;e.textContent=err||'';if($('#dlg').open)$('#dlg').close()}
-async function start(){if(!key)return lock();try{await api('load');$('#lock').hidden=true;$('#app').hidden=false;render()}catch(e){if(e.message==='bad_key'||e.message==='locked'){try{localStorage.removeItem(LS)}catch(x){}key='';lock(ERR[e.message])}else{lock(ERR.network)}}}
+async function start(){const iv=/[#&]i=([A-Za-z0-9-]{8,64})/.exec(location.hash);if(iv){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(!key){const er=await redeem(iv[1]);if(er)return lock(er)}}if(!key)return lock();try{await api('load');$('#lock').hidden=true;$('#app').hidden=false;render()}catch(e){if(e.message==='bad_key'||e.message==='locked'){try{localStorage.removeItem(LS)}catch(x){}key='';lock(ERR[e.message])}else{lock(ERR.network)}}}
 $('#lf').onsubmit=e=>{e.preventDefault();key=$('#code').value.trim();try{localStorage.setItem(LS,key)}catch(x){}$('#code').value='';start()};
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();scrollTo(0,0)});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;if(tab==='leads'){LD=null;loadLeads()}render();scrollTo(0,0)});
 $('#rf').onclick=()=>act('load',null,'Обновлено');
 $('#dlg').addEventListener('close',()=>{openB.id=null});
 setInterval(()=>{if(D&&!document.hidden&&!$('#dlg').open&&!draftHours)act('load')},120000);
